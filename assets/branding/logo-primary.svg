@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 100 100"
+     role="img">
+  <title>Common Roots</title>
+  <circle cx="50" cy="50" r="47"
+          fill="none"
+          stroke="#B18B50"
+          stroke-width="1.5"/>
+  <g stroke="#344E41"
+     fill="none"
+     stroke-linecap="round"
+     stroke-linejoin="round">
+    <path d="M50 75V23" stroke-width="4"/>
+    <path d="M50 60L22 37
+             M50 48L78 25
+             M50 38L35 16
+             M50 30L62 12
+             M50 67L84 49
+             M50 68L15 53"
+          stroke-width="2.5"/>
+    <path d="M50 75L26 88
+             M50 75L74 88
+             M50 75V92
+             M50 77L40 90
+             M50 77L60 90"
+          stroke-width="2"/>
+  </g>
+  <g fill="#344E41">
+    <ellipse cx="22" cy="37" rx="3.5" ry="6"
+             transform="rotate(-40 22 37)"/>
+    <ellipse cx="78" cy="25" rx="3.5" ry="6"
+             transform="rotate(40 78 25)"/>
+    <ellipse cx="35" cy="16" rx="3.5" ry="6"
+             transform="rotate(-25 35 16)"/>
+    <ellipse cx="62" cy="12" rx="3.5" ry="6"
+             transform="rotate(20 62 12)"/>
+    <ellipse cx="84" cy="49" rx="3.5" ry="6"
+             transform="rotate(45 84 49)"/>
+    <ellipse cx="15" cy="53" rx="3.5" ry="6"
+             transform="rotate(-45 15 53)"/>
+    <ellipse cx="34" cy="46" rx="3.5" ry="6"
+             transform="rotate(-35 34 46)"/>
+    <ellipse cx="66" cy="40" rx="3.5" ry="6"
+             transform="rotate(35 66 40)"/>
+    <ellipse cx="50" cy="23" rx="3.5" ry="6"/>
+    <ellipse cx="70" cy="58" rx="3.5" ry="6"
+             transform="rotate(40 70 58)"/>
+    <ellipse cx="31" cy="63" rx="3.5" ry="6"
+             transform="rotate(-40 31 63)"/>
+  </g>
+  <circle cx="50" cy="10" r="2.5" fill="#B18B50"/>
+</svg>

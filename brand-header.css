@@ -1,0 +1,312 @@
+/* SMAGARINSKY BRAND HEADER 3.0 */
+
+header.brand-header {
+    display: grid;
+    grid-template-columns: 76px minmax(0, 1fr) 76px;
+    align-items: center;
+    gap: 8px 12px;
+    padding: 10px 14px;
+    background: #F5F0E6;
+    color: #40352B;
+    border-bottom: 1px solid #B18B50;
+    box-sizing: border-box;
+}
+
+header.brand-header .brand-home {
+    grid-column: 1;
+    grid-row: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    justify-self: start;
+    width: 64px;
+    height: 64px;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 2px;
+    margin: 0;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    cursor: pointer;
+    box-sizing: border-box;
+}
+
+header.brand-header .brand-home img {
+    display: block;
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+}
+
+header.brand-header .brand-home:hover {
+    background: rgba(177, 139, 80, 0.10);
+    border-color: #B18B50;
+}
+
+header.brand-header .brand-home:focus-visible {
+    outline: 2px solid #344E41;
+    outline-offset: 2px;
+}
+
+header.brand-header h1.brand-title {
+    grid-column: 2;
+    grid-row: 1;
+    min-width: 0;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+    white-space: normal;
+    overflow: visible;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(24px, 2.5vw, 30px);
+    font-weight: 700;
+    line-height: 1.2;
+    color: #344E41;
+}
+
+header.brand-header .brand-title-text {
+    display: block;
+    overflow-wrap: break-word;
+}
+
+header.brand-header .brand-surname {
+    display: block;
+    margin-top: 5px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: #B18B50;
+    text-shadow:
+        -0.4px -0.4px 0 #59452D,
+         0.4px -0.4px 0 #59452D,
+        -0.4px  0.4px 0 #59452D,
+         0.4px  0.4px 0 #59452D,
+         1px 1px 2px rgba(64, 53, 43, 0.20);
+}
+
+header.brand-header .brand-version {
+    display: block;
+    margin-top: 4px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.5px;
+    color: #786B5D;
+}
+
+header.brand-header #lang {
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: end;
+    width: auto;
+    margin: 0;
+    padding: 7px;
+    background: #FFFFFF;
+    color: #344E41;
+    border: 1px solid #B18B50;
+    border-radius: 6px;
+}
+
+header.brand-header .brand-toolbar {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 7px;
+    min-width: 0;
+    padding-top: 9px;
+    border-top: 1px solid #B18B50;
+}
+
+header.brand-header .brand-toolbar > input,
+header.brand-header .brand-toolbar > button,
+header.brand-header #mobileMenuToggle {
+    background: #FFFFFF;
+    color: #344E41;
+    border: 1px solid #B18B50;
+    border-radius: 6px;
+}
+
+header.brand-header .brand-toolbar > button:hover,
+header.brand-header #mobileMenuToggle:hover {
+    background: #E8E1D3;
+}
+
+header.brand-header .brand-toolbar > input {
+    flex: 1 1 180px;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+header.brand-header .brand-toolbar > input::placeholder {
+    color: #344E41;
+    opacity: 1;
+}
+
+header.brand-header #status {
+    color: #40352B;
+}
+
+header.brand-header #mobileMenu:not([hidden]) {
+    background: #F5F0E6;
+    color: #40352B;
+    border-color: #B18B50;
+    box-shadow: 0 8px 24px rgba(64, 53, 43, 0.20);
+}
+
+header.brand-header #mobileMenu button {
+    background: #FFFFFF;
+    color: #344E41;
+    border: 1px solid #B18B50;
+}
+
+@media (max-width: 800px) {
+
+    header.brand-header {
+        grid-template-columns: 48px minmax(0, 1fr) auto auto;
+        gap: 6px;
+        padding: 7px 9px;
+    }
+
+    header.brand-header .brand-home {
+        width: 48px;
+        height: 48px;
+    }
+
+    header.brand-header .brand-home img {
+        width: 44px;
+        height: 44px;
+    }
+
+    header.brand-header h1.brand-title {
+        font-size: clamp(12px, 3.3vw, 17px);
+        line-height: 1.15;
+    }
+
+    header.brand-header .brand-surname {
+        margin-top: 4px;
+        font-size: 12px;
+        letter-spacing: 1px;
+    }
+
+    header.brand-header .brand-version {
+        display: block;
+        margin-top: 3px;
+        font-size: 10px;
+    }
+
+    header.brand-header #lang {
+        grid-column: 3;
+        grid-row: 1;
+        padding: 6px;
+    }
+
+    header.brand-header #mobileMenuToggle {
+        grid-column: 4;
+        grid-row: 1;
+        justify-self: end;
+        min-width: 44px;
+        min-height: 44px;
+        padding: 5px 8px;
+    }
+
+    header.brand-header .brand-toolbar {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        display: flex;
+        padding-top: 6px;
+    }
+
+    header.brand-header .brand-toolbar > #search {
+        width: 100%;
+        max-width: none;
+        flex: 1 1 100%;
+        padding: 7px 10px;
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 360px) {
+
+    header.brand-header {
+        gap: 4px;
+        padding-left: 6px;
+        padding-right: 6px;
+    }
+
+    header.brand-header h1.brand-title {
+        font-size: 12px;
+    }
+
+    header.brand-header .brand-surname {
+        font-size: 11px;
+        letter-spacing: 0.5px;
+    }
+}
+
+/* END SMAGARINSKY BRAND HEADER 3.0 */
+
+/* BRAND HEADER LAYOUT FIX 3.0 */
+
+header.brand-header #search::placeholder {
+    color: #344E41;
+    -webkit-text-fill-color: #344E41;
+    opacity: 1;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+}
+
+body > header.brand-header {
+    flex: 0 0 auto;
+}
+
+body > #app {
+    flex: 1 1 0;
+    height: auto;
+    min-height: 0;
+    min-width: 0;
+    grid-template-rows: minmax(0, 1fr);
+}
+
+body > #app > #stage {
+    height: auto;
+    min-height: 0;
+    min-width: 0;
+}
+
+body > #app > #panel {
+    min-height: 0;
+}
+
+@media (max-width: 800px) {
+
+    body > #app {
+        display: flex;
+        flex-direction: column;
+    }
+
+    body > #app > #stage {
+        flex: 1 1 0;
+        height: auto;
+        min-height: 0;
+    }
+
+    body > #app > #panel:not(.closed) {
+        flex: 0 1 auto;
+        max-height: 45dvh;
+        overflow-y: auto;
+    }
+}
+
+/* END BRAND HEADER LAYOUT FIX 3.0 */

@@ -1,0 +1,233 @@
+/* Smagarinsky Chronicle 3.0
+   Embedded family archive container */
+
+dialog.archive-viewer {
+    --av-green: #344E41;
+    --av-gold: #B18B50;
+    --av-paper: #F5F0E6;
+    --av-text: #40352B;
+
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    overflow: hidden;
+    box-sizing: border-box;
+    background: var(--av-paper);
+    color: var(--av-text);
+    color-scheme: light;
+    font-family: Georgia, serif;
+}
+
+dialog.archive-viewer:not([open]) {
+    display: none !important;
+}
+
+dialog.archive-viewer[open] {
+    display: block;
+}
+
+dialog.archive-viewer::backdrop {
+    background: rgba(23, 23, 23, 0.85);
+}
+
+.archive-viewer *,
+.archive-viewer *::before,
+.archive-viewer *::after {
+    box-sizing: border-box;
+}
+
+.archive-viewer-layout {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.archive-viewer-header {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 1fr)
+        minmax(0, 1fr);
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    padding: 8px 20px;
+    padding-top: max(8px, env(safe-area-inset-top));
+    padding-left: max(20px, env(safe-area-inset-left));
+    padding-right: max(20px, env(safe-area-inset-right));
+    background: var(--av-green);
+    border-bottom: 2px solid var(--av-gold);
+}
+
+.archive-viewer button {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    margin: 0;
+    padding: 8px 12px;
+    border: 1px solid var(--av-gold);
+    border-radius: 6px;
+    background: var(--av-green);
+    color: var(--av-paper);
+    font-family: Georgia, serif;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.25;
+    cursor: pointer;
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.archive-viewer button:focus-visible {
+    outline: 3px solid var(--av-gold);
+    outline-offset: 3px;
+}
+
+.archive-viewer .archive-viewer-back {
+    justify-self: start;
+    max-width: 100%;
+    border-color: transparent;
+    padding-left: 4px;
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+
+.archive-viewer .archive-viewer-title {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--av-paper);
+    font-family: Georgia, serif;
+    font-size: clamp(16px, 2vw, 23px);
+    font-weight: 600;
+    line-height: 1.25;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.archive-viewer .archive-viewer-close {
+    justify-self: end;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border-color: var(--av-paper);
+    background: var(--av-paper);
+    color: var(--av-green);
+    font-family: Arial, sans-serif;
+    font-size: 34px;
+    font-weight: 400;
+    line-height: 1;
+}
+
+.archive-viewer-content {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    padding: 0;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    overflow: hidden;
+    background: var(--av-paper);
+}
+
+.archive-viewer .archive-viewer-frame {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: var(--av-paper);
+}
+
+@media (hover: hover) {
+    .archive-viewer .archive-viewer-back:hover {
+        background: #456354;
+    }
+
+    .archive-viewer .archive-viewer-close:hover {
+        background: #D8C7A7;
+    }
+}
+
+@media (max-width: 600px) {
+    .archive-viewer-header {
+        grid-template-columns: minmax(0, 1fr) auto 44px;
+        gap: 8px;
+        padding: 6px 10px;
+        padding-top: max(6px, env(safe-area-inset-top));
+        padding-left: max(10px, env(safe-area-inset-left));
+        padding-right: max(10px, env(safe-area-inset-right));
+    }
+
+    .archive-viewer .archive-viewer-back {
+        font-size: 13px;
+        padding: 4px;
+    }
+
+    .archive-viewer .archive-viewer-title {
+        max-width: 120px;
+        font-size: 15px;
+    }
+
+    .archive-viewer .archive-viewer-close {
+        width: 44px;
+        height: 44px;
+        font-size: 30px;
+    }
+}
+
+@media (max-width: 340px) {
+    .archive-viewer-header {
+        gap: 6px;
+    }
+
+    .archive-viewer .archive-viewer-back {
+        font-size: 12px;
+    }
+
+    .archive-viewer .archive-viewer-title {
+        max-width: 95px;
+        font-size: 13px;
+    }
+}
+
+@media (max-height: 450px) and (orientation: landscape) {
+    .archive-viewer-header {
+        padding-top: max(4px, env(safe-area-inset-top));
+        padding-bottom: 4px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .archive-viewer *,
+    .archive-viewer *::before,
+    .archive-viewer *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}

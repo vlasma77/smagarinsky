@@ -1,0 +1,259 @@
+.welcome-screen {
+    --welcome-paper: #F5F0E6;
+    --welcome-green: #344E41;
+    --welcome-gold: #B18B50;
+    --welcome-text: #40352B;
+
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: block;
+    overflow: auto;
+    overscroll-behavior: contain;
+    background: var(--welcome-paper);
+    color: var(--welcome-text);
+    font-family: Georgia, "Times New Roman", serif;
+    text-align: center;
+    padding: 24px;
+    box-sizing: border-box;
+}
+
+.welcome-screen[hidden] {
+    display: none !important;
+}
+
+.welcome-screen *,
+.welcome-screen *::before,
+.welcome-screen *::after {
+    box-sizing: border-box;
+}
+
+.welcome-screen .welcome-content {
+    width: 100%;
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 0 16px 24px;
+}
+
+.welcome-screen .welcome-language {
+    display: flex;
+    justify-content: flex-end;
+    gap: 6px;
+    margin-bottom: 12px;
+}
+
+.welcome-screen button {
+    font-family: inherit;
+    cursor: pointer;
+    min-height: 44px;
+    line-height: 1.4;
+    transition:
+        background-color 150ms ease,
+        color 150ms ease,
+        border-color 150ms ease;
+}
+
+.welcome-screen button:focus-visible {
+    outline: 3px solid var(--welcome-gold);
+    outline-offset: 4px;
+}
+
+.welcome-screen .welcome-language-button {
+    min-width: 48px;
+    padding: 7px 14px;
+    border: 1px solid var(--welcome-gold);
+    border-radius: 6px;
+    background: transparent;
+    color: var(--welcome-green);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.welcome-screen .welcome-language-button.active {
+    background: var(--welcome-green);
+    color: var(--welcome-paper);
+    border-color: var(--welcome-green);
+}
+
+.welcome-screen .welcome-logo {
+    display: block;
+    width: clamp(150px, 30vw, 240px);
+    height: auto;
+    margin: 0 auto 18px;
+}
+
+.welcome-screen .welcome-heading {
+    margin: 12px 0;
+    padding: 0;
+    color: var(--welcome-green);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(24px, 4.5vw, 38px);
+    font-weight: 700;
+    line-height: 1.2;
+    overflow-wrap: break-word;
+}
+
+.welcome-screen .welcome-surname {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: var(--welcome-gold);
+    text-shadow:
+        -0.5px -0.5px 0 #59452D,
+         0.5px -0.5px 0 #59452D,
+        -0.5px  0.5px 0 #59452D,
+         0.5px  0.5px 0 #59452D,
+         1px 2px 2px rgba(64,53,43,0.25);
+    margin: 18px 0 24px;
+    line-height: 1.4;
+}
+
+.welcome-screen .welcome-divider {
+    border: 0;
+    border-top: 1px solid var(--welcome-gold);
+    width: 100%;
+    margin: 24px auto;
+}
+
+.welcome-screen .welcome-quote {
+    margin: 20px auto 12px;
+    font-size: clamp(17px, 3vw, 22px);
+    font-style: italic;
+    line-height: 1.6;
+}
+
+.welcome-screen .welcome-motto {
+    margin: 12px auto 24px;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+.welcome-screen .welcome-navigation {
+    width: 100%;
+    max-width: 520px;
+    margin: 30px auto;
+}
+
+.welcome-screen .welcome-enter {
+    display: block;
+    width: 100%;
+    padding: 16px 20px;
+    background: var(--welcome-green);
+    color: var(--welcome-paper);
+    border: 1px solid var(--welcome-green);
+    border-radius: 8px;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.welcome-screen .welcome-enter:hover {
+    background: #263D32;
+}
+
+.welcome-screen .welcome-secondary {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 14px;
+}
+
+.welcome-screen .welcome-author,
+.welcome-screen .welcome-about {
+    width: 100%;
+    padding: 14px 12px;
+    background: transparent;
+    color: var(--welcome-green);
+    border: 1px solid var(--welcome-gold);
+    border-radius: 8px;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.welcome-screen .welcome-author:hover,
+.welcome-screen .welcome-about:hover {
+    background: rgba(177,139,80,0.12);
+}
+
+.welcome-screen .welcome-footer {
+    border-top: 1px solid var(--welcome-gold);
+    padding: 20px 0 8px;
+    margin-top: 30px;
+}
+
+.welcome-screen .welcome-description {
+    font-size: 15px;
+    line-height: 1.5;
+    margin: 0 0 8px;
+}
+
+.welcome-screen .welcome-version {
+    font-size: 13px;
+    line-height: 1.5;
+    margin: 0;
+    color: #756653;
+}
+
+@media (max-width: 600px) {
+    .welcome-screen {
+        padding: 12px;
+    }
+
+    .welcome-screen .welcome-content {
+        padding: 0 4px 16px;
+    }
+
+    .welcome-screen .welcome-logo {
+        width: 160px;
+        margin-bottom: 12px;
+    }
+
+    .welcome-screen .welcome-heading {
+        font-size: clamp(22px, 5.5vw, 30px);
+    }
+
+    .welcome-screen .welcome-surname {
+        font-size: 22px;
+        letter-spacing: 2px;
+        margin: 14px 0 18px;
+    }
+
+    .welcome-screen .welcome-divider {
+        margin: 18px auto;
+    }
+
+    .welcome-screen .welcome-navigation {
+        margin: 22px auto;
+    }
+
+    .welcome-screen .welcome-enter {
+        font-size: 17px;
+        padding: 14px 10px;
+    }
+
+    .welcome-screen .welcome-secondary {
+        gap: 8px;
+    }
+
+    .welcome-screen .welcome-author,
+    .welcome-screen .welcome-about {
+        font-size: 16px;
+        padding: 12px 8px;
+    }
+}
+
+@media (max-width: 340px) {
+    .welcome-screen .welcome-surname {
+        letter-spacing: 1px;
+    }
+
+    .welcome-screen .welcome-secondary {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .welcome-screen button {
+        transition: none;
+    }
+}

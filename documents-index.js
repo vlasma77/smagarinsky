@@ -352,8 +352,8 @@ window.documentsIndex = {
       "url": "Могила Блюмы, Хабаровск.jpg",
       "type": "image",
       "title": {
-        "ru": "Могила Блюмы, Хабаровск",
-        "en": "Blyuma's grave, Khabarovsk"
+        "ru": "Могила Блюмы. Биробиджан",
+        "en": "Blyuma's grave. Birobidzhan"
       }
     },
     {

@@ -52,7 +52,16 @@ function createInvitation(branchUrl,language="ru"){
     ? "Link to your family tree branch:"
     : "Ссылка на твою семейную ветвь:";
 
-  return text+"\n\n"+linkLabel+"\n"+url.href;
+  const fullTreeUrl=new URL(url.href);
+  fullTreeUrl.search="";
+  fullTreeUrl.hash="";
+
+  const fullTreeLabel=language==="en"
+    ? "Link to the complete family tree:"
+    : "Ссылка на полное генеалогическое дерево:";
+
+  return text+"\n\n"+linkLabel+"\n"+url.href
+    +"\n\n"+fullTreeLabel+"\n"+fullTreeUrl.href;
 }
 
 window.BranchShareInvitation=Object.freeze({

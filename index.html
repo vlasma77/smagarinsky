@@ -441,6 +441,51 @@ ids.splice(0,ids.length,...Object.keys(db).filter(id=>!alias[id]));
 const overridesKey='smagarinsky-2.6-surnames';let surnameOverrides={};/* PUBLIC_READONLY: surname overrides loading disabled */
 let lang=(()=>{try{const v=localStorage.getItem('smagarinsky-language');return v==='en'?'en':'ru'}catch(e){return 'ru'}})(),lastFocus=null,center=db.person_vulf_1898?'person_vulf_1898':ids[0],selected=center,history=[];const name=id=>db[id]?.name?.[lang]||db[id]?.name?.ru||id;const translated=obj=>lang==='en'?(obj?.en?.trim()||((obj?.ru||'')?'[RU] '+obj.ru:'')):(obj?.ru||obj?.en||'');const parents=id=>(db[id]?.links?.parents||[]).filter(x=>db[x]);const spouse=id=>{const found=new Set();const links=db[id]?.links||{};for(const x of [links.spouse,...(Array.isArray(links.spouses)?links.spouses:[])])if(x&&db[x]&&x!==id)found.add(x);for(const k of ids){const l=db[k]?.links||{};if(l.spouse===id||(Array.isArray(l.spouses)&&l.spouses.includes(id)))found.add(k)}return [...found]};const children=id=>ids.filter(k=>parents(k).includes(id));const svg=d3.select('#svg'),root=svg.append('g'),linkG=root.append('g'),nodeG=root.append('g');const zoom=d3.zoom().scaleExtent([.15,2.7]).on('zoom',e=>root.attr('transform',e.transform));svg.call(zoom);function fit(){const bb=root.node().getBBox(),w=$('stage').clientWidth,h=$('stage').clientHeight;if(!bb.width||!bb.height)return;const baseScale=Math.min(1.05,Math.max(.72,.88*Math.min(w/bb.width,h/bb.height)));const scale=window.matchMedia("(max-width:800px)").matches?baseScale*.85:baseScale; svg.transition().duration(350).call(zoom.transform,d3.zoomIdentity.translate(w/2-(bb.x+bb.width/2)*scale,h/2-(bb.y+bb.height/2)*scale).scale(scale));}
 const collapsed=new Set(),expanded=new Set(),navigationPath=new Set();
+
+// BUG-001: preserve original descendant expansion.
+function isDescendantBranch(id){
+    const seen=new Set();
+    const queue=[id];
+
+    while(queue.length){
+        const who=queue.shift();
+        if(who===center)return true;
+        if(seen.has(who))continue;
+        seen.add(who);
+        queue.push(...parents(who));
+    }
+    return false;
+}
+
+// Shared navigation for tree icon and Show branch.
+function openPersonBranch(id){
+    if(!db[id])return;
+
+    const panel=$('panel');
+
+    if(center!==id){
+        const t=d3.zoomTransform(svg.node());
+
+        history.push(
+            window.FamilyNavigationHistory.capture({
+                center,selected,expanded,collapsed,
+                navigationPath,
+                zoom:{x:t.x,y:t.y,k:t.k},
+                panelOpen:!panel.classList.contains('closed')
+            })
+        );
+    }
+
+    center=id;
+    selected=id;
+    collapsed.clear();
+    expanded.clear();
+    navigationPath.clear();
+    panel.classList.add('closed');
+    $('app').classList.add('panel-closed');
+    render();
+}
+
 function branch(id){
  // Descendants are reached only through explicit child.links.parents.
  const visible=new Set([id]),queue=[[id,0]],collapsedParents=new Set();
@@ -744,13 +789,13 @@ function render(keepView=false){
  n.select('rect').attr('fill',d=>(db[d.id].isDeceased===true || /[-–—]\s*(?:\d{1,2}\.\d{1,2}\.)?\d{4}\s*$|[-–—]\s*\?\s*$/.test(db[d.id].years||''))?'#49515d':db[d.id].gender==='female'?'#884f78':'#346b85').attr('stroke',d=>(db[d.id].isDeceased===true || /[-–—]\s*(?:\d{1,2}\.\d{1,2}\.)?\d{4}\s*$|[-–—]\s*\?\s*$/.test(db[d.id].years||''))?'#1c2028':db[d.id].gender==='female'?'#f3a9d0':'#8dcaff');
  n.select('image').attr('href',d=>db[d.id].mainPhoto|| (db[d.id].gender==='female'?'assets/female.svg':'assets/male.svg')).style('display','block');
  n.select('text').attr('transform','translate(22,0)').each(function(d){const t=d3.select(this);t.selectAll('*').remove();let words=name(d.id).split(/\s+/),lines=[],line='';for(const word of words){if((line+' '+word).length>20&&line){lines.push(line);line=word}else line+=(line?' ':'')+word}if(line)lines.push(line);lines.slice(0,3).forEach((v,i)=>t.append('tspan').attr('x',0).attr('y',-11+i*15).text(v))});
- n.select('title').text(d=>name(d.id));n.select('.branch-toggle').style('display',d=>children(d.id).length?'block':'none').on('click',(e,d)=>{e.stopPropagation();if(d.id===center){if(collapsed.has(d.id))collapsed.delete(d.id);else collapsed.add(d.id)}else if(expanded.has(d.id)){expanded.delete(d.id);collapsed.add(d.id)}else{expanded.add(d.id);collapsed.delete(d.id)}render(true)});n.select('.branch-toggle text').text(d=>expanded.has(d.id)?'🌳':'🌲');
+ n.select('title').text(d=>name(d.id));n.select('.branch-toggle').style('display',d=>(children(d.id).length||(!isDescendantBranch(d.id)&&parents(d.id).length))?'block':'none').on('click',(e,d)=>{e.stopPropagation();if(!isDescendantBranch(d.id)){openPersonBranch(d.id);return;}if(d.id===center){if(collapsed.has(d.id))collapsed.delete(d.id);else collapsed.add(d.id)}else if(expanded.has(d.id)){expanded.delete(d.id);collapsed.add(d.id)}else{expanded.add(d.id);collapsed.delete(d.id)}render(true)});n.select('.branch-toggle text').text(d=>expanded.has(d.id)?'🌳':'🌲');
  $('status').textContent=(`${ids.length} ${lang==='en'?'people':'персон'} · ${nodes.length} ${lang==='en'?'visible':'на схеме'}`);
  if(!keepView)fit();if(!$('panel').classList.contains('closed'))showDetails();
 }
 function choose(id){if(selected!==id)lastFocus=selected;selected=id;$('panel').classList.remove('closed');$('app').classList.remove('panel-closed');nodeG.selectAll('g.person').classed('selected',d=>d.id===id);showDetails();if(window.matchMedia('(max-width:800px)').matches){requestAnimationFrame(()=>{$('panel').scrollIntoView({behavior:'smooth',block:'start'});});}}
 function field(dl,label,value){if(value==null||value===''||(Array.isArray(value)&&!value.length))return;const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=label;dd.textContent=Array.isArray(value)?value.join('; '):String(value);dl.append(dt,dd)}
-function showDetails(){if($('panel').classList.contains('closed'))return;const p=db[selected]||{},m=p.milestones||{},ru=lang==='ru',panel=$('panel');panel.replaceChildren();const bar=document.createElement('div');bar.className='bar';const b=document.createElement('button');b.textContent=ru?'🌿 Показать ветвь':'🌿 Show branch';b.onclick=()=>{if(center!==selected){const t=d3.zoomTransform(svg.node());history.push(window.FamilyNavigationHistory.capture({center,selected,expanded,collapsed,navigationPath,zoom:{x:t.x,y:t.y,k:t.k},panelOpen:!panel.classList.contains("closed")}))}center=selected;collapsed.clear();expanded.clear();navigationPath.clear();panel.classList.add('closed');app.classList.add('panel-closed');render()};bar.append(b);
+function showDetails(){if($('panel').classList.contains('closed'))return;const p=db[selected]||{},m=p.milestones||{},ru=lang==='ru',panel=$('panel');panel.replaceChildren();const bar=document.createElement('div');bar.className='bar';const b=document.createElement('button');b.textContent=ru?'🌿 Показать ветвь':'🌿 Show branch';b.onclick=()=>openPersonBranch(selected);bar.append(b);
 const share=document.createElement('button');
 share.type='button';
 share.textContent=ru?'🔗 Поделиться ветвью':'🔗 Share branch';

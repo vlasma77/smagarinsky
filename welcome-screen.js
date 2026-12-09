@@ -161,7 +161,7 @@
         });
 
         secondary.append(author, about);
-        navigation.append(enter, secondary);
+        navigation.append(secondary, enter);
 
         const footer = createElement(
             'footer',

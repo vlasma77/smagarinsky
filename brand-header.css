@@ -310,3 +310,77 @@ body > #app > #panel {
 }
 
 /* END BRAND HEADER LAYOUT FIX 3.0 */
+
+
+/* UX-003: hide redundant header search.
+   Keep existing search logic intact. */
+header .brand-toolbar #search {
+    display: none !important;
+}
+
+@media (max-width: 800px) {
+    header .brand-toolbar:not(:has(> :not(#search):not([hidden]))) {
+        display: none !important;
+    }
+}
+
+
+/* UX-004: direct language buttons.
+   Preserve the existing language select as a technical bridge. */
+
+header #lang.ux004-technical-select {
+    display: none !important;
+}
+
+header .tree-language-buttons {
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: end;
+    align-self: center;
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 6px;
+}
+
+header .tree-language-button {
+    box-sizing: border-box;
+    min-width: 48px;
+    padding: 7px 14px;
+    border: 1px solid #B18B50;
+    border-radius: 6px;
+    background: #FFFFFF;
+    color: #344E41;
+    font-size: 14px;
+    line-height: 1.4;
+    cursor: pointer;
+}
+
+header .tree-language-button.active {
+    background: #344E41;
+    color: #FFFFFF;
+    border-color: #344E41;
+}
+
+header .tree-language-button:focus-visible {
+    outline: 2px solid #B18B50;
+    outline-offset: 2px;
+}
+
+@media (min-width: 801px) {
+    header:has(> .tree-language-buttons) {
+        grid-template-columns: 110px minmax(0, 1fr) 110px;
+    }
+}
+
+@media (max-width: 800px) {
+    header .tree-language-buttons {
+        gap: 4px;
+    }
+
+    header .tree-language-button {
+        min-width: 36px;
+        min-height: 44px;
+        padding: 7px 6px;
+        font-size: 13px;
+    }
+}

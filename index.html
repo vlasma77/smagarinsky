@@ -796,6 +796,201 @@ function render(keepView=false){
 function choose(id){if(selected!==id)lastFocus=selected;selected=id;$('panel').classList.remove('closed');$('app').classList.remove('panel-closed');nodeG.selectAll('g.person').classed('selected',d=>d.id===id);showDetails();if(window.matchMedia('(max-width:800px)').matches){requestAnimationFrame(()=>{$('panel').scrollIntoView({behavior:'smooth',block:'start'});});}}
 function field(dl,label,value){if(value==null||value===''||(Array.isArray(value)&&!value.length))return;const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=label;dd.textContent=Array.isArray(value)?value.join('; '):String(value);dl.append(dt,dd)}
 function showDetails(){if($('panel').classList.contains('closed'))return;const p=db[selected]||{},m=p.milestones||{},ru=lang==='ru',panel=$('panel');panel.replaceChildren();const bar=document.createElement('div');bar.className='bar';const b=document.createElement('button');b.textContent=ru?'🌿 Показать ветвь':'🌿 Show branch';b.onclick=()=>openPersonBranch(selected);bar.append(b);
+
+    
+// UX-001: quick relationship from person card.
+const quick=window.KinshipQuick;
+
+if(quick){
+    const currentId=selected;
+    const myId=quick.getMyPerson();
+
+    function selectReference(){
+        const overlay=document.createElement('div');
+
+        overlay.id='ux001-reference-dialog';
+
+        overlay.style.cssText=
+            'position:fixed;inset:0;z-index:100002;'+
+            'background:rgba(0,0,0,.55);display:flex;'+
+            'align-items:center;justify-content:center;'+
+            'padding:16px;box-sizing:border-box';
+
+        const dialog=document.createElement('div');
+
+        dialog.setAttribute('role','dialog');
+        dialog.setAttribute('aria-modal','true');
+
+        dialog.style.cssText=
+            'background:#fff;color:#40352B;'+
+            'border-radius:12px;padding:16px;'+
+            'width:100%;max-width:440px;'+
+            'max-height:85dvh;overflow:auto;'+
+            'box-sizing:border-box';
+
+        const title=document.createElement('h3');
+
+        title.textContent=ru
+            ?'\u0412\u044b\u0431\u0435\u0440\u0438\u0442\u0435 \u0441\u0432\u043e\u044e \u043f\u0435\u0440\u0441\u043e\u043d\u0443'
+            :'Select your person';
+
+        const search=document.createElement('input');
+
+        search.type='search';
+
+        search.placeholder=ru
+            ?'\u0418\u043c\u044f \u0438\u043b\u0438 \u0444\u0430\u043c\u0438\u043b\u0438\u044f'
+            :'Name or surname';
+
+        search.style.cssText=
+            'width:100%;box-sizing:border-box;'+
+            'padding:10px;font-size:16px';
+
+        const list=document.createElement('div');
+
+        list.style.cssText=
+            'max-height:45dvh;overflow:auto;'+
+            'margin:10px 0';
+
+        function renderMatches(){
+            list.replaceChildren();
+
+            const query=search.value.trim();
+
+            if(query.length<2)return;
+
+            const matches=window.KinshipSearch.searchPeople(
+                window.db,query,Infinity
+            );
+
+            matches.sort((x,y)=>
+                quick.personName(x.id).localeCompare(
+                    quick.personName(y.id),ru?'ru':'en'
+                )
+            );
+
+            for(const person of matches){
+                const item=document.createElement('button');
+
+                item.type='button';
+                item.textContent=quick.personName(person.id);
+
+                item.style.cssText=
+                    'display:block;width:100%;'+
+                    'text-align:left;padding:10px;'+
+                    'margin:3px 0;white-space:normal';
+
+                item.onclick=()=>{
+                    if(!quick.setMyPerson(person.id))return;
+
+                    overlay.remove();
+                    showDetails();
+
+                    if(person.id!==currentId){
+                        quick.openRelationship(currentId);
+                    }
+                };
+
+                list.append(item);
+            }
+        }
+
+        search.addEventListener('input',renderMatches);
+
+        const close=document.createElement('button');
+
+        close.type='button';
+
+        close.textContent=ru
+            ?'\u041e\u0442\u043c\u0435\u043d\u0430'
+            :'Cancel';
+
+        close.onclick=()=>overlay.remove();
+
+        overlay.addEventListener('click',event=>{
+            if(event.target===overlay)overlay.remove();
+        });
+
+        overlay.addEventListener('keydown',event=>{
+            if(event.key==='Escape'){
+                event.stopPropagation();
+                overlay.remove();
+            }
+        });
+
+        dialog.append(title,search,list,close);
+        overlay.append(dialog);
+        document.body.append(overlay);
+
+        search.focus();
+    }
+
+    const relation=document.createElement('button');
+
+    relation.type='button';
+
+    relation.textContent=ru
+        ?'\u{1F517} \u0420\u043e\u0434\u0441\u0442\u0432\u0435\u043d\u043d\u044b\u0435 \u0441\u0432\u044f\u0437\u0438'
+        :'\u{1F517} Relationships';
+
+    relation.onclick=()=>{
+        if(!quick.getMyPerson()){
+            selectReference();
+            return;
+        }
+
+        if(quick.getMyPerson()===currentId){
+            alert(ru
+                ?'\u042d\u0442\u043e \u0432\u0430\u0448\u0430 \u043f\u0435\u0440\u0441\u043e\u043d\u0430.'
+                :'This is your own person.');
+            return;
+        }
+
+        if(!quick.openRelationship(currentId)){
+            alert(ru
+                ?'\u041d\u0435 \u0443\u0434\u0430\u043b\u043e\u0441\u044c \u043e\u0442\u043a\u0440\u044b\u0442\u044c \u0441\u0445\u0435\u043c\u0443.'
+                :'Unable to open relationship diagram.');
+        }
+    };
+
+    bar.append(relation);
+
+    const reference=document.createElement('div');
+
+    reference.style.cssText=
+        'display:flex;align-items:center;gap:8px;'+
+        'flex-wrap:wrap;font-size:12px;'+
+        'width:100%;flex-basis:100%;margin:4px 0';
+
+    const label=document.createElement('span');
+
+    label.textContent=(ru
+        ?'\u0420\u043e\u0434\u0441\u0442\u0432\u043e \u043e\u0442\u043d\u043e\u0441\u0438\u0442\u0435\u043b\u044c\u043d\u043e: '
+        :'Relationship to: ')+
+        (myId?quick.personName(myId):
+            (ru
+                ?'\u043d\u0435 \u0432\u044b\u0431\u0440\u0430\u043d\u0430'
+                :'not selected'));
+
+    const change=document.createElement('button');
+
+    change.type='button';
+
+    change.textContent=ru
+        ?'\u0418\u0437\u043c\u0435\u043d\u0438\u0442\u044c'
+        :'Change';
+
+    change.style.cssText=
+        'width:auto;padding:3px 7px;font-size:12px';
+
+    change.onclick=selectReference;
+
+    reference.append(label,change);
+    bar.append(reference);
+}
+// END UX-001
+
+
 const share=document.createElement('button');
 share.type='button';
 share.textContent=ru?'🔗 Поделиться ветвью':'🔗 Share branch';
@@ -1726,7 +1921,8 @@ if(directPersonId&&Object.prototype.hasOwnProperty.call(db,directPersonId)&&ids.
  document.body.append(notice);
 }
 render();centerOn(center);if(lang==='en'){$('lang').value='en';$('lang').dispatchEvent(new Event('change'))}})();
-</script><script src="mobile-header-menu.js"></script><script src="branch-share-invitation.js"></script>
+</script><script src="kinship-quick.js"></script>
+<script src="mobile-header-menu.js"></script><script src="branch-share-invitation.js"></script>
 <!-- WELCOME_INTEGRATION_3_0 -->
 <script src="welcome-screen.js"></script>
 <script src="welcome-integration.js"></script>

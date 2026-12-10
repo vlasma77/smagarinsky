@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Панорама — эксперимент</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ height:100dvh;
+ display:flex;
+ flex-direction:column;
+ background:#F5F0E6;
+ color:#40352B;
+ font-family:Arial,sans-serif
+}
+header{
+ background:#344E41;
+ color:white;
+ padding:10px 14px;
+ display:flex;
+ align-items:center;
+ gap:8px;
+ flex-wrap:wrap
+}
+header strong{
+ font-size:17px;
+ margin-right:auto
+}
+button{
+ border:1px solid #B18B50;
+ border-radius:6px;
+ background:#fff;
+ color:#344E41;
+ padding:9px 13px;
+ cursor:pointer;
+ font-size:14px;
+ min-height:40px
+}
+#status{
+ padding:7px 14px;
+ font-size:13px;
+ border-bottom:1px solid #B18B50
+}
+#stage{
+ flex:1;
+ min-height:0;
+ position:relative;
+ overflow:hidden
+}
+#map{
+ width:100%;
+ height:100%;
+ display:block;
+ touch-action:none;
+ cursor:grab
+}
+#map:active{cursor:grabbing}
+.person rect{
+ fill:#fff;
+ stroke:#344E41;
+ stroke-width:1.5
+}
+.person text{
+ fill:#40352B;
+ pointer-events:none
+}
+.person .name{
+ font-size:13px;
+ font-weight:600
+}
+.person .years{
+ font-size:11px;
+ fill:#756758
+}
+.person.selected rect{
+ stroke:#B18B50;
+ stroke-width:5
+}
+.marriage{
+ stroke:#B18B50;
+ stroke-width:2.5;
+ fill:none
+}
+.parent{
+ stroke:#344E41;
+ stroke-width:1.6;
+ fill:none;
+ opacity:.75
+}
+.component-label{
+ font-size:28px;
+ fill:#344E41;
+ font-weight:bold
+}
+#info{
+ position:absolute;
+ right:12px;
+ bottom:12px;
+ max-width:calc(100% - 24px);
+ padding:12px;
+ background:white;
+ border:1px solid #B18B50;
+ border-radius:8px;
+ box-shadow:0 3px 12px #0002;
+ pointer-events:none
+}
+#info[hidden]{display:none}
+#info strong{display:block;margin-bottom:5px}
+@media(max-width:600px){
+ header{padding:7px}
+ header strong{width:100%}
+ button{padding:7px 10px}
+}
+
+#info{pointer-events:auto;padding-right:42px}
+#infoClose{
+ position:absolute;
+ top:4px;
+ right:4px;
+ min-height:30px;
+ padding:3px 9px
+}
+#directoryDialog{
+ width:min(480px,94vw);
+ max-height:85dvh;
+ border:1px solid #B18B50;
+ border-radius:10px;
+ background:#F5F0E6;
+ color:#40352B;
+ padding:14px
+}
+#directoryDialog::backdrop{background:#0005}
+.directoryHeading{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ margin-bottom:12px
+}
+#directoryQuery{
+ width:100%;
+ padding:12px;
+ border:1px solid #B18B50;
+ border-radius:6px;
+ font-size:16px
+}
+#directoryCount{padding:8px 0;font-size:12px}
+#directoryResults{
+ max-height:55dvh;
+ overflow:auto;
+ display:flex;
+ flex-direction:column;
+ gap:5px
+}
+#directoryResults button{
+ text-align:left;
+ width:100%;
+ min-height:44px
+}
+#directoryResults small{
+ display:block;
+ margin-top:4px;
+ color:#756758
+}
+
+.tree-language-buttons{
+ display:flex;
+ gap:5px
+}
+.tree-language-button{
+ min-width:40px;
+ min-height:44px
+}
+.tree-language-button.active{
+ background:#B18B50;
+ color:white;
+ border-color:#fff
+}
+.ux004-technical-select{display:none}
+.person image{pointer-events:none}
+</style>
+
+<script>
+if(new URLSearchParams(location.search)
+   .get("embedded")==="1" && parent!==window){
+    document.documentElement.classList.add("embedded");
+}
+</script>
+<style>
+html.embedded body > header{
+    display:none!important;
+}
+</style>
+
+<style id="panorama-minimap-css">
+#miniMapBox{
+    position:absolute;
+    right:12px;
+    bottom:12px;
+    width:min(280px,calc(100% - 24px));
+    background:#fffdf7;
+    border:1px solid #B18B50;
+    border-radius:8px;
+    padding:6px;
+    box-shadow:0 2px 10px #0002;
+    z-index:5;
+}
+#miniMapBox.collapsed{
+    width:auto;
+}
+#miniMapHeading{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    color:#344E41;
+    font-size:12px;
+    font-weight:bold;
+}
+#miniMapToggle{
+    min-height:30px;
+    min-width:32px;
+    padding:3px 8px;
+}
+#miniMap{
+    display:block;
+    width:100%;
+    height:72px;
+    touch-action:none;
+    cursor:crosshair;
+}
+#miniMap[hidden]{
+    display:none!important;
+}
+@media(max-width:600px){
+    #miniMapBox{
+        width:min(210px,calc(100% - 16px));
+        right:8px;
+        bottom:8px;
+    }
+    #miniMap{height:52px}
+    #miniMapToggle{
+        min-height:44px;
+        min-width:44px;
+    }
+}
+</style>
+
+<style id="panorama-semantic-css">
+
+#map[data-detail="overview"] .person image,
+#map[data-detail="overview"] .person text{
+    display:none;
+}
+
+#map[data-detail="overview"] .person rect{
+    fill:#84978B;
+    stroke:#344E41;
+    stroke-width:0.7;
+}
+
+#map[data-detail="overview"] .person.selected rect{
+    fill:#B18B50;
+    stroke:#B18B50;
+    stroke-width:5;
+}
+
+#map[data-detail="medium"] .person image{
+    display:none;
+}
+
+#map[data-detail="medium"] .person .name{
+    font-size:17px;
+}
+
+#map[data-detail="medium"] .person .years{
+    font-size:14px;
+}
+
+#map[data-detail="detail"] .person .name{
+    font-size:13px;
+}
+
+#map[data-detail="detail"] .person .years{
+    font-size:11px;
+}
+
+</style>
+
+<style id="panorama-unified-card-css">
+
+#map .person rect{
+    fill:var(--person-fill);
+    stroke:var(--person-stroke);
+    stroke-width:3;
+}
+
+#map[data-detail="overview"] .person rect{
+    fill:var(--person-fill);
+    stroke:var(--person-stroke);
+    stroke-width:0.7;
+}
+
+#map .person.selected rect,
+#map[data-detail="overview"] .person.selected rect{
+    stroke:#ffe27a;
+    stroke-width:4;
+}
+
+#map .person .name,
+#map .person .years{
+    fill:white;
+    font-weight:400;
+}
+
+#map[data-detail="detail"] .person .name{
+    font-size:12px;
+}
+
+#map[data-detail="detail"] .person .years{
+    font-size:10px;
+}
+
+#map .person .panorama-branch-icon{
+    font-size:16px;
+    fill:#8ce79e;
+    cursor:pointer;
+    pointer-events:all;
+}
+
+#map:not([data-detail="detail"])
+.person .panorama-branch-icon{
+    display:none;
+}
+
+</style>
+
+<style id="panorama-mobile-fixes">
+
+html.embedded #status:not(.panorama-error){
+    display:none!important;
+}
+
+#panoramaTouchZoom{
+    display:none;
+}
+
+@media (max-width:800px),
+       (hover:none) and (pointer:coarse){
+
+    html.embedded #panoramaTouchZoom{
+        position:absolute;
+        left:8px;
+        bottom:8px;
+        display:flex;
+        flex-direction:column;
+        gap:3px;
+        z-index:6;
+    }
+
+    #panoramaTouchZoom button{
+        width:44px;
+        height:44px;
+        min-height:44px;
+        padding:0;
+        font-size:23px;
+        background:#fffdf7;
+        color:#344E41;
+        border:1px solid #B18B50;
+        border-radius:7px;
+        touch-action:manipulation;
+        box-shadow:0 2px 6px #0002;
+    }
+
+    #miniMapBox:not(.collapsed){
+        width:min(150px,calc(100% - 70px));
+        padding:4px;
+    }
+
+    #miniMapHeading{
+        font-size:11px;
+        gap:4px;
+    }
+
+    #miniMap{
+        height:32px;
+    }
+
+    #miniMapToggle{
+        min-width:44px;
+        min-height:44px;
+    }
+
+    html.embedded,
+    html.embedded body{
+        max-width:100%;
+        overflow:hidden;
+    }
+}
+</style>
+
+</head>
+<body>
+
+<header>
+<strong>Летопись поколений — Панорама</strong>
+<select id="lang">
+<option value="ru">RU</option>
+<option value="en">EN</option>
+</select>
+<button id="directoryOpen">📋 Список персон</button>
+<button id="fit">Показать всё</button>
+<button id="main">Основное дерево</button>
+<button id="branch">Отдельная ветвь</button>
+<button id="plus">＋</button>
+<button id="minus">−</button>
+</header>
+
+<div id="status">Построение панорамы...</div>
+
+<div id="stage">
+<svg id="map" aria-label="Панорама семейного дерева"></svg>
+
+
+<div id="panoramaTouchZoom" role="group">
+    <button id="touchPlus" type="button">+</button>
+    <button id="touchMinus" type="button">&minus;</button>
+    <button id="touchFit" type="button">&#10530;</button>
+</div>
+
+<div id="miniMapBox">
+    <div id="miniMapHeading">
+        <span id="miniMapTitle">Minimap</span>
+        <button id="miniMapToggle"
+                type="button"
+                aria-expanded="true">-</button>
+    </div>
+    <svg id="miniMap"
+         aria-label="Minimap"
+         preserveAspectRatio="xMidYMid meet"></svg>
+</div>
+<div id="info" hidden></div>
+</div>
+
+
+<dialog id="directoryDialog">
+ <div class="directoryHeading">
+  <strong>Фамильный список</strong>
+  <button id="directoryClose">×</button>
+ </div>
+ <input id="directoryQuery" type="search"
+ placeholder="Имя или фамилия"
+ autocomplete="off">
+ <div id="directoryCount"></div>
+ <div id="directoryResults"></div>
+</dialog>
+<script src="database.js"></script>
+<script src="kinship-search.js"></script>
+<script src="family-birth-order.js"></script>
+<script src="panorama-model.js"></script>
+<script src="panorama-generations.js"></script>
+<script src="panorama-family-blocks.js"></script>
+<script src="panorama-layout.js"></script>
+<script src="panorama-preview.js?v=20261210-07"></script>
+<script src="tree-language-buttons.js"></script>
+
+</body>
+</html>

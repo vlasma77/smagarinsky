@@ -405,7 +405,216 @@ document.addEventListener("DOMContentLoaded",function(){
 <link rel="stylesheet" href="author-screen.css">
 <link rel="stylesheet" href="about-screen.css">
 <link rel="stylesheet" href="photo-viewer.css">
-<link rel="stylesheet" href="archive-viewer.css"></head><body><header class="brand-header">
+<link rel="stylesheet" href="archive-viewer.css">
+<style id="panorama-integration-css">
+#panoramaFrame{
+ position:absolute;
+ inset:0;
+ width:100%;
+ height:100%;
+ border:0;
+ background:#F5F0E6
+}
+#panoramaFrame[hidden]{display:none!important}
+#stage.panorama-active > #svg,
+#stage.panorama-active > .hint,
+#stage.panorama-active > #results{
+ visibility:hidden!important
+}
+#panoramaButton.active{
+ background:#B18B50;
+ color:white
+}
+</style>
+
+<style id="panorama-unified-controls">
+#panoramaMain[hidden],
+#panoramaBranch[hidden],
+body.panorama-mode #back,
+body.panorama-mode #status{
+    display:none!important;
+}
+</style>
+
+<style id="panorama-mobile-host-fixes">
+@media(max-width:800px){
+
+    body.panorama-mode header #mobileMenu
+    .mobile-zoom-controls{
+        display:none!important;
+    }
+
+    body.panorama-mode{
+        max-width:100%;
+        overflow-x:hidden;
+    }
+
+    body.panorama-mode > header,
+    body.panorama-mode > #app,
+    body.panorama-mode #stage,
+    body.panorama-mode #panel{
+        min-width:0;
+        max-width:100%;
+    }
+
+    body.panorama-mode #panel{
+        overflow-x:hidden;
+        overflow-wrap:anywhere;
+    }
+
+    body.panorama-mode #panel .bar button{
+        min-width:0;
+        max-width:100%;
+        white-space:normal;
+        overflow-wrap:anywhere;
+    }
+}
+</style>
+
+
+<style id="mobile-fullscreen-person-card">
+
+.mobile-person-close{
+    display:none;
+}
+
+@media(max-width:800px){
+
+    body > #app > #panel:not(.closed){
+        position:fixed;
+        inset:0;
+        z-index:20;
+        width:100%;
+        height:100dvh;
+        min-height:0;
+        max-height:none;
+        max-width:100%;
+        margin:0;
+        padding:0 14px 20px;
+        border:0;
+        overflow-y:auto;
+        overflow-x:hidden;
+        overscroll-behavior:contain;
+        background:#1a273d;
+    }
+
+    body > #app > #panel:not(.closed){
+        display:flex;
+        flex-direction:column;
+    }
+
+    #panel > *{
+        flex-shrink:0;
+        min-width:0;
+    }
+
+    #panel > .mobile-person-close{
+        display:flex;
+        position:sticky;
+        top:0;
+        z-index:2;
+        justify-content:flex-end;
+        padding:8px 0;
+        background:#1a273d;
+    }
+
+    #panel > .mobile-person-close button{
+        min-height:44px;
+    }
+
+    #panel > h2{
+        order:1;
+        text-align:center;
+        overflow-wrap:anywhere;
+        font-size:21px;
+    }
+
+    #panel > img,
+    #panel > .mobile-person-photo-fallback{
+        order:2;
+    }
+
+    #panel > .bar{
+        order:3;
+        margin-top:12px;
+    }
+
+    #panel > .bar > .person-original-close{
+        display:none;
+    }
+
+    #panel > dl,
+    #panel > h3,
+    #panel > p:not(.mobile-person-photo-fallback),
+    #panel > a{
+        order:4;
+    }
+
+    #panel > img{
+        max-height:32dvh;
+        object-fit:contain;
+    }
+
+    #panel button{
+        max-width:100%;
+        white-space:normal;
+        overflow-wrap:anywhere;
+    }
+
+    body:has(#panel:not(.closed)){
+        overflow:hidden;
+    }
+
+}
+</style>
+
+
+<style id="mobile-person-close-fix">
+
+@media(max-width:800px){
+
+    body > #app > #panel:not(.closed){
+        z-index:25;
+        isolation:isolate;
+    }
+
+    body:has(#panel:not(.closed)) > header{
+        visibility:hidden;
+        pointer-events:none;
+    }
+
+    body > #app > #panel > .mobile-person-close{
+        display:flex!important;
+        position:sticky;
+        top:0;
+        order:0;
+        z-index:10;
+        flex-shrink:0;
+        justify-content:flex-end;
+        background:#1a273d;
+        padding:10px 0;
+        border-bottom:1px solid #52617a;
+    }
+
+    #panel > .mobile-person-close > button{
+        display:inline-flex!important;
+        align-items:center;
+        justify-content:center;
+        min-height:44px;
+        padding:8px 16px;
+        color:#fff;
+        background:#2a3d59;
+        border:1px solid #8ba3c4;
+    }
+
+    #panel > .bar > .person-original-back{
+        display:none!important;
+    }
+
+}
+</style>
+
+</head><body><header class="brand-header">
     <button id="brandHome"
             class="brand-home"
             type="button"
@@ -421,7 +630,7 @@ document.addEventListener("DOMContentLoaded",function(){
         <span class="brand-title-text">ЛЕТОПИСЬ ПОКОЛЕНИЙ</span>
         <span class="brand-surname">СМАГАРИНСКИЕ</span>
         <span class="brand-version">Версия 3.0</span>
-    </h1><select id="lang"><option value="ru">RU</option><option value="en">EN</option></select><button id="mobileMenuToggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobileMenu" style="display:none">☰</button><div class="brand-toolbar"><input id="search" placeholder="Поиск родственника…" aria-label="Поиск"><button id="directory">📋 Фамильный список персон</button><button id="kinshipButton" type="button">🔗 Родственные связи</button><button id="back">↶ К дереву</button><button id="plus">＋</button><button id="minus">－</button><button id="fit">⤢</button><span id="status"></span></div><div id="mobileMenu" hidden></div></header><div id="app" class="panel-closed"><section id="stage"><div id="results"></div><svg id="svg" aria-label="Семейное дерево"></svg><div class="hint">Три поколения: родители, персона, дети · 🌲 раскрывает следующее поколение</div></section><aside id="panel" class="closed"></aside></div><div id="directoryPanel" role="dialog" aria-label="Family directory"><div class="bar"><h2 id="directoryTitle" style="flex:1;margin:0">Фамильный список персон</h2><button id="directoryClose">✕</button></div><input id="directorySearch" placeholder="Фильтр по имени или фамилии" style="margin-bottom:12px"><div class="bar"><button id="addPerson" type="button">＋ Добавить персону</button><button id="exportDatabase">⬇ Скачать обновлённую базу (database.js)</button><button id="exportJson">⬇ Резервная копия JSON</button><button id="importJson" type="button">⬆ Подготовить восстановление JSON</button><input id="importJsonFile" type="file" accept=".json,application/json" hidden></div><div id="directoryItems"></div></div><div id="editorOverlay" role="dialog" aria-modal="true" aria-labelledby="editorTitle"><div id="editor"><div class="bar"><h2 id="editorTitle" style="flex:1;margin:0">Редактирование персоны</h2><button id="editorClose" type="button">✕ Закрыть</button></div><p class="help">Изменения сохраняются в этом браузере. Для переноса на сайт скачайте обновлённую базу database.js. Исходный файл на сайте не изменяется.</p><form id="editorForm"><div id="editorGrid"></div><p id="editorMessage" role="alert"></p><div class="bar"><button type="submit">✓ Сохранить изменения</button><button type="button" id="editorDelete" class="danger">🗑 Удалить персону</button><button type="button" id="editorReset" class="danger">↶ Восстановить исходную запись</button><button type="button" id="editorCancel">Отмена</button></div></form></div></div><div id="kinshipOverlay" role="dialog" aria-modal="true" aria-labelledby="kinshipTitle"><div id="kinshipDialog"><div class="bar"><h2 id="kinshipTitle">Родственные связи</h2><button id="kinshipClose" type="button" title="Закрыть / Close" aria-label="Закрыть / Close">✕</button></div><label for="kinshipPerson1">Первая персона</label><input id="kinshipPerson1" type="text" autocomplete="off" placeholder="Начните вводить имя"><div id="kinshipSuggestions1"></div><label for="kinshipPerson2">Вторая персона</label><input id="kinshipPerson2" type="text" autocomplete="off" placeholder="Начните вводить имя"><div id="kinshipSuggestions2"></div><label for="kinshipMode">Режим поиска</label><select id="kinshipMode"><option value="blood">Только кровное родство</option><option value="all">Все связи, включая браки</option></select><div class="bar"><button id="kinshipFind" type="button">Найти связь</button></div><div id="kinshipResults" aria-live="polite"></div></div></div><script src="database.js"></script><script src="family-union-routing.js"></script><script src="kinship.js"></script><script src="kinship-search.js"></script><script src="kinship-i18n.js"></script><script src="kinship-autocomplete.js"></script><script src="kinship-tree-diagram.js"></script><script src="kinship-results.js"></script><script src="kinship-relationship.js"></script>
+    </h1><select id="lang"><option value="ru">RU</option><option value="en">EN</option></select><button id="mobileMenuToggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobileMenu" style="display:none">☰</button><div class="brand-toolbar"><input id="search" placeholder="Поиск родственника…" aria-label="Поиск"><button id="directory">📋 Фамильный список персон</button><button id="panoramaMain" type="button" hidden>Main tree</button><button id="panoramaBranch" type="button" hidden>Separate branch</button><button id="panoramaButton" type="button">Panorama</button><button id="kinshipButton" type="button">🔗 Родственные связи</button><button id="back">↶ К дереву</button><button id="plus">＋</button><button id="minus">－</button><button id="fit">⤢</button><span id="status"></span></div><div id="mobileMenu" hidden></div></header><div id="app" class="panel-closed"><section id="stage"><div id="results"></div><svg id="svg" aria-label="Семейное дерево"></svg><div class="hint">Три поколения: родители, персона, дети · 🌲 раскрывает следующее поколение</div></section><aside id="panel" class="closed"></aside></div><div id="directoryPanel" role="dialog" aria-label="Family directory"><div class="bar"><h2 id="directoryTitle" style="flex:1;margin:0">Фамильный список персон</h2><button id="directoryClose">✕</button></div><input id="directorySearch" placeholder="Фильтр по имени или фамилии" style="margin-bottom:12px"><div class="bar"><button id="addPerson" type="button">＋ Добавить персону</button><button id="exportDatabase">⬇ Скачать обновлённую базу (database.js)</button><button id="exportJson">⬇ Резервная копия JSON</button><button id="importJson" type="button">⬆ Подготовить восстановление JSON</button><input id="importJsonFile" type="file" accept=".json,application/json" hidden></div><div id="directoryItems"></div></div><div id="editorOverlay" role="dialog" aria-modal="true" aria-labelledby="editorTitle"><div id="editor"><div class="bar"><h2 id="editorTitle" style="flex:1;margin:0">Редактирование персоны</h2><button id="editorClose" type="button">✕ Закрыть</button></div><p class="help">Изменения сохраняются в этом браузере. Для переноса на сайт скачайте обновлённую базу database.js. Исходный файл на сайте не изменяется.</p><form id="editorForm"><div id="editorGrid"></div><p id="editorMessage" role="alert"></p><div class="bar"><button type="submit">✓ Сохранить изменения</button><button type="button" id="editorDelete" class="danger">🗑 Удалить персону</button><button type="button" id="editorReset" class="danger">↶ Восстановить исходную запись</button><button type="button" id="editorCancel">Отмена</button></div></form></div></div><div id="kinshipOverlay" role="dialog" aria-modal="true" aria-labelledby="kinshipTitle"><div id="kinshipDialog"><div class="bar"><h2 id="kinshipTitle">Родственные связи</h2><button id="kinshipClose" type="button" title="Закрыть / Close" aria-label="Закрыть / Close">✕</button></div><label for="kinshipPerson1">Первая персона</label><input id="kinshipPerson1" type="text" autocomplete="off" placeholder="Начните вводить имя"><div id="kinshipSuggestions1"></div><label for="kinshipPerson2">Вторая персона</label><input id="kinshipPerson2" type="text" autocomplete="off" placeholder="Начните вводить имя"><div id="kinshipSuggestions2"></div><label for="kinshipMode">Режим поиска</label><select id="kinshipMode"><option value="blood">Только кровное родство</option><option value="all">Все связи, включая браки</option></select><div class="bar"><button id="kinshipFind" type="button">Найти связь</button></div><div id="kinshipResults" aria-live="polite"></div></div></div><script src="database.js"></script><script src="family-union-routing.js"></script><script src="kinship.js"></script><script src="kinship-search.js"></script><script src="kinship-i18n.js"></script><script src="kinship-autocomplete.js"></script><script src="kinship-tree-diagram.js"></script><script src="kinship-results.js"></script><script src="kinship-relationship.js"></script>
 <script src="kinship-status.js"></script>
 <script src="family-navigation-history.js"></script><script src="kinship-graph.js"></script><script src="kinship-family-diagram.js"></script>
 <script src="kinship-mixed-relationship.js"></script>
@@ -459,6 +668,7 @@ function isDescendantBranch(id){
 
 // Shared navigation for tree icon and Show branch.
 function openPersonBranch(id){
+    if(panoramaActive())closePanorama();
     if(!db[id])return;
 
     const panel=$('panel');
@@ -486,17 +696,17 @@ function openPersonBranch(id){
     render();
 }
 
-function branch(id){
+function branch(id, collapsedState=collapsed, expandedState=expanded, navigationState=navigationPath){
  // Descendants are reached only through explicit child.links.parents.
  const visible=new Set([id]),queue=[[id,0]],collapsedParents=new Set();
  // Default: focus, its parents and its children (three generations).
  // An explicitly expanded person may reveal one additional generation.
  while(queue.length){const [who,level]=queue.shift();
-  if(collapsed.has(who)||(level>=1&&!expanded.has(who))){if(collapsed.has(who))collapsedParents.add(who);continue;}
+  if(collapsedState.has(who)||(level>=1&&!expandedState.has(who))){if(collapsedState.has(who))collapsedParents.add(who);continue;}
   for(const child of children(who))if(!visible.has(child)){visible.add(child);queue.push([child,level+1]);}
  }
  // Include partners of the displayed descendants, but never infer parenthood from marriage.
- for(const who of navigationPath)if(db[who])visible.add(who);
+ for(const who of navigationState)if(db[who])visible.add(who);
  for(const who of [...visible])for(const partner of spouse(who))visible.add(partner);
  // Show the actual parents of the focus person and their partners.
  for(const parent of parents(id)){visible.add(parent);for(const partner of spouse(parent))visible.add(partner)}
@@ -793,7 +1003,218 @@ function render(keepView=false){
  $('status').textContent=(`${ids.length} ${lang==='en'?'people':'персон'} · ${nodes.length} ${lang==='en'?'visible':'на схеме'}`);
  if(!keepView)fit();if(!$('panel').classList.contains('closed'))showDetails();
 }
-function choose(id){if(selected!==id)lastFocus=selected;selected=id;$('panel').classList.remove('closed');$('app').classList.remove('panel-closed');nodeG.selectAll('g.person').classed('selected',d=>d.id===id);showDetails();if(window.matchMedia('(max-width:800px)').matches){requestAnimationFrame(()=>{$('panel').scrollIntoView({behavior:'smooth',block:'start'});});}}
+
+let panoramaState=null;
+let panoramaFrame=null;
+let panoramaLanguageSyncing=false;
+let panoramaZoom=null;
+
+function panoramaActive(){
+    return panoramaState!==null;
+}
+
+function panoramaCommand(id){
+    if(!panoramaActive() || !panoramaFrame)
+        return false;
+
+    const child=panoramaFrame.contentWindow;
+    const button=child.document.getElementById(id);
+
+    if(button && typeof button.onclick==="function"){
+        button.click();
+    }
+
+    return true;
+}
+
+function panoramaLabel(){
+
+    const active=panoramaActive();
+
+    document.body.classList.toggle(
+        "panorama-mode",active
+    );
+
+    $("panoramaMain").hidden=!active;
+    $("panoramaBranch").hidden=!active;
+
+    $("panoramaMain").textContent=lang==="en"
+        ?"Main tree"
+        :"\u041e\u0441\u043d\u043e\u0432\u043d\u043e\u0435 \u0434\u0435\u0440\u0435\u0432\u043e";
+
+    $("panoramaBranch").textContent=lang==="en"
+        ?"Separate branch"
+        :"\u041e\u0442\u0434\u0435\u043b\u044c\u043d\u0430\u044f \u0432\u0435\u0442\u0432\u044c";
+    const en=lang==="en";
+
+    $("panoramaButton").textContent=
+        panoramaActive()
+        ?(en?"\u21B6 Standard tree":"\u21B6 \u041e\u0431\u044b\u0447\u043d\u043e\u0435 \u0434\u0435\u0440\u0435\u0432\u043e")
+        :(en?"\u{1F333} Panorama":"\u{1F333} \u041f\u0430\u043d\u043e\u0440\u0430\u043c\u0430");
+
+    $("panoramaButton").classList.toggle(
+        "active",panoramaActive()
+    );
+}
+
+function panoramaSyncLanguage(){
+    if(!panoramaFrame)return;
+
+    try{
+        const child=panoramaFrame.contentWindow;
+        const select=child.document.getElementById("lang");
+
+        if(select && select.value!==lang){
+            select.value=lang;
+            panoramaLanguageSyncing=true;
+            try{
+                select.dispatchEvent(
+                    new child.Event("change",{bubbles:true})
+                );
+            }finally{
+                panoramaLanguageSyncing=false;
+            }
+        }
+    }catch(error){
+        console.warn("Panorama language sync",error);
+    }
+}
+
+function openPanorama(){
+
+    if(panoramaActive())return;
+
+    panoramaState={
+        selected,
+        lastFocus,
+        panelOpen:!$("panel").classList.contains("closed")
+    };
+
+    svg.interrupt();
+    panoramaZoom=d3.zoomTransform(svg.node());
+
+    $("panel").classList.add("closed");
+    $("app").classList.add("panel-closed");
+    $("stage").classList.add("panorama-active");
+
+    if(!panoramaFrame){
+
+        panoramaFrame=document.createElement("iframe");
+        panoramaFrame.id="panoramaFrame";
+        panoramaFrame.title="Family panorama";
+
+        panoramaFrame.addEventListener(
+            "load",panoramaSyncLanguage
+        );
+
+        panoramaFrame.src="panorama-test.html?embedded=1&v=20261210-07";
+
+        $("stage").appendChild(panoramaFrame);
+    }
+
+    panoramaFrame.hidden=false;
+    panoramaLabel();
+    panoramaSyncLanguage();
+}
+
+function closePanorama(){
+
+    if(!panoramaActive())return;
+
+    const previous=panoramaState;
+    panoramaState=null;
+
+    panoramaFrame.hidden=true;
+    $("stage").classList.remove("panorama-active");
+
+    selected=previous.selected;
+    lastFocus=previous.lastFocus;
+
+    $("panel").classList.toggle(
+        "closed",!previous.panelOpen
+    );
+
+    $("app").classList.toggle(
+        "panel-closed",!previous.panelOpen
+    );
+
+    nodeG.selectAll("g.person").classed(
+        "selected",d=>d.id===selected
+    );
+
+    if(previous.panelOpen)showDetails();
+
+    if(panoramaZoom){
+        svg.interrupt();
+        svg.call(zoom.transform,panoramaZoom);
+    }
+
+    panoramaLabel();
+}
+
+window.PanoramaHost={
+
+    openBranch(id){
+        if(!panoramaActive() ||
+           !ids.includes(id))
+            return false;
+
+        closePanorama();
+        openPersonBranch(id);
+
+        return true;
+    },
+
+    selectPerson(id){
+        if(!panoramaActive() || !ids.includes(id))
+            return false;
+
+        choose(id);
+        return true;
+    },
+
+    setLanguage(value){
+        if(panoramaLanguageSyncing)return;
+        if(!panoramaActive())return;
+        if(!["ru","en"].includes(value))return;
+
+        if($("lang").value!==value){
+            $("lang").value=value;
+            $("lang").dispatchEvent(
+                new Event("change",{bubbles:true})
+            );
+        }
+    }
+};
+
+$("panoramaMain").onclick=()=>{
+    panoramaCommand("main");
+};
+
+$("panoramaBranch").onclick=()=>{
+    panoramaCommand("branch");
+};
+
+$("panoramaButton").onclick=()=>{
+    if(panoramaActive())closePanorama();
+    else openPanorama();
+};
+
+$("lang").addEventListener("change",()=>{
+    queueMicrotask(()=>{
+        panoramaLabel();
+        panoramaSyncLanguage();
+
+        if(panoramaActive() &&
+           !$("panel").classList.contains("closed")){
+            showDetails();
+        }
+    });
+});
+
+panoramaLabel();
+
+function choose(id){if(selected!==id)lastFocus=selected;selected=id;$('panel').classList.remove('closed');$('app').classList.remove('panel-closed');nodeG.selectAll('g.person').classed('selected',d=>d.id===id);showDetails();if(window.matchMedia('(max-width:800px)').matches){$('panel').scrollTop=0;}}
 function field(dl,label,value){if(value==null||value===''||(Array.isArray(value)&&!value.length))return;const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=label;dd.textContent=Array.isArray(value)?value.join('; '):String(value);dl.append(dt,dd)}
 function showDetails(){if($('panel').classList.contains('closed'))return;const p=db[selected]||{},m=p.milestones||{},ru=lang==='ru',panel=$('panel');panel.replaceChildren();const bar=document.createElement('div');bar.className='bar';const b=document.createElement('button');b.textContent=ru?'🌿 Показать ветвь':'🌿 Show branch';b.onclick=()=>openPersonBranch(selected);bar.append(b);
 
@@ -1074,9 +1495,12 @@ const exportBranchJson=document.createElement('button');
 exportBranchJson.type='button';
 exportBranchJson.textContent=ru?'📥 Скачать семейную ветвь':'📥 Download family branch';
 exportBranchJson.onclick=()=>{
+ const focusId=panoramaActive()?selected:center;
  const cards=[...document.querySelectorAll('#svg g.person')];
- const branchIds=cards.map(card=>card.__data__?.id);
- if(!branchIds.length||branchIds.some(id=>typeof id!=='string'||!db[id])||new Set(branchIds).size!==branchIds.length||!branchIds.includes(center)){
+ const branchIds=panoramaActive()
+  ? [...branch(focusId,new Set(),new Set(),new Set()).visible]
+  : cards.map(card=>card.__data__?.id);
+ if(!branchIds.length||branchIds.some(id=>typeof id!=='string'||!db[id])||new Set(branchIds).size!==branchIds.length||!branchIds.includes(focusId)){
   alert(ru?'Ошибка: состав ветви не прошёл проверку.':'Error: branch validation failed.');
   return;
  }
@@ -1086,7 +1510,7 @@ exportBranchJson.onclick=()=>{
  const packet={
   format:'smagarinsky-branch-audit',
   version:1,
-  focusPersonId:center,
+  focusPersonId:focusId,
   persons,
   externalParentIds
  };
@@ -1101,7 +1525,7 @@ exportBranchJson.onclick=()=>{
  heading.style.margin='0 0 14px';
  const info=document.createElement('p');
  info.style.whiteSpace='pre-line';
- info.textContent=(ru?'Центральная персона: ':'Focus person: ')+(db[center]?.name?.[lang]||db[center]?.name?.ru||center)
+ info.textContent=(ru?'Центральная персона: ':'Focus person: ')+(db[focusId]?.name?.[lang]||db[focusId]?.name?.ru||focusId)
   +'\n'+(ru?'Персон в пакете: ':'Persons in package: ')+branchIds.length
   +'\n'+(ru?'Внешних родительских ссылок: ':'External parent references: ')+externalParentIds.length
   +'\n\n'+(ru?'Пакет содержит полные генеалогические записи, включая персональные сведения живущих родственников.':'The package contains full genealogical records, including personal information about living relatives.');
@@ -1123,7 +1547,7 @@ exportBranchJson.onclick=()=>{
   const url=URL.createObjectURL(blob);
   const a=document.createElement('a');
   a.href=url;
-  a.download='smagarinsky-branch-'+center+'.json';
+  a.download='smagarinsky-branch-'+focusId+'.json';
   document.body.append(a);
   a.click();
   a.remove();
@@ -1400,7 +1824,20 @@ suggestCorrection.onclick=()=>{
  document.addEventListener('keydown',onKey);
  cancel.onclick=()=>{overlay.remove();document.removeEventListener('keydown',onKey)};
 };
-const back=document.createElement('button');back.textContent=ru?'↶ Назад':'↶ Back';back.disabled=history.length===0;back.onclick=restoreNavigationHistory;bar.append(back);const close=document.createElement("button");close.type="button";close.textContent=ru?"✕ Закрыть":"✕ Close";close.onclick=()=>{panel.classList.add("closed");$("app").classList.add("panel-closed")};bar.append(close);panel.append(bar);const h=document.createElement('h2');h.textContent=name(selected);panel.append(h);if(p.mainPhoto){let img=document.createElement('img');img.src=p.mainPhoto;img.alt=name(selected);img.onerror=()=>img.replaceWith(Object.assign(document.createElement('p'),{className:'muted',textContent:ru?'Фотография недоступна':'Photo unavailable'}));panel.append(img)}const dl=document.createElement('dl');field(dl,ru?'Годы жизни':'Years',p.years);for(const [key,label] of [['birthPlace',ru?'Место рождения':'Birthplace'],['marriage',ru?'Брак':'Marriage'],['occupation',ru?'Занятие':'Occupation'],['burial',ru?'Захоронение':'Burial']])field(dl,label,translated(m[key]));field(dl,ru?'Биография':'Biography',translated(p.bio));field(dl,ru?'Родители':'Parents',parents(selected).map(name));field(dl,ru?'Супруг(а)':'Spouse',spouse(selected).map(name));field(dl,ru?'Дети':'Children',children(selected).map(name));panel.append(dl);
+const back=document.createElement('button');back.textContent=ru?'↶ Назад':'↶ Back';back.disabled=history.length===0;back.onclick=restoreNavigationHistory;back.classList.add("person-original-back");bar.append(back);const close=document.createElement("button");close.type="button";close.textContent=ru?"✕ Закрыть":"✕ Close";close.onclick=()=>{panel.classList.add("closed");$("app").classList.add("panel-closed")};close.classList.add("person-original-close");
+
+    const mobileClose=document.createElement("div");
+    mobileClose.className="mobile-person-close";
+
+    const mobileCloseButton=document.createElement("button");
+    mobileCloseButton.type="button";
+    mobileCloseButton.textContent=close.textContent;
+    mobileCloseButton.onclick=()=>close.click();
+
+    mobileClose.append(mobileCloseButton);
+    panel.append(mobileClose);
+
+    bar.append(close);panel.append(bar);const h=document.createElement('h2');h.textContent=name(selected);panel.append(h);if(p.mainPhoto){let img=document.createElement('img');img.src=p.mainPhoto;img.alt=name(selected);img.onerror=()=>img.replaceWith(Object.assign(document.createElement('p'),{className:'muted mobile-person-photo-fallback',textContent:ru?'Фотография недоступна':'Photo unavailable'}));panel.append(img)}const dl=document.createElement('dl');field(dl,ru?'Годы жизни':'Years',p.years);for(const [key,label] of [['birthPlace',ru?'Место рождения':'Birthplace'],['marriage',ru?'Брак':'Marriage'],['occupation',ru?'Занятие':'Occupation'],['burial',ru?'Захоронение':'Burial']])field(dl,label,translated(m[key]));field(dl,ru?'Биография':'Biography',translated(p.bio));field(dl,ru?'Родители':'Parents',parents(selected).map(name));field(dl,ru?'Супруг(а)':'Spouse',spouse(selected).map(name));field(dl,ru?'Дети':'Children',children(selected).map(name));panel.append(dl);
 const title=document.createElement('h3');title.textContent=ru?'📁 Документы и фотографии':'📁 Documents and photos';panel.append(title);const entries=docs[p.archive||selected]||docs[selected]||[];if(!entries.length){const no=document.createElement('p');no.className='muted';no.textContent=ru?'В индексе документов нет записей для этой персоны.':'No indexed documents for this person.';panel.append(no)}else{const summary=document.createElement('p');summary.className='small';summary.textContent=(ru?'Материалов в архиве: ':'Archive items: ')+entries.length;panel.append(summary);for(const entry of entries.slice(0,12)){const a=document.createElement('a');a.className='doc';a.textContent=(entry.type==='video'?'🎬 ':entry.type==='book'?'📚 ':'📄 ')+(translated(entry.title)||entry.url||'Document');/* DIRECT_BOOK_LINK_2433_8 */
 if(entry.type==='book' && Array.isArray(entry.pages)){
     a.href='documents/archive.html?id='+encodeURIComponent(p.archive||selected)+'&lang='+encodeURIComponent(lang)+'&book='+entries.indexOf(entry);
@@ -1519,6 +1956,7 @@ archiveLink.addEventListener('click', function(event) {
 
 panel.append(archiveLink)}
 function restoreNavigationHistory(){
+    if(panoramaActive())closePanorama();
  const previous=history.pop();
  if(!previous)return;
  if(!db[previous.center])return;
@@ -1824,7 +2262,7 @@ $('addPerson').onclick=addPerson;$('editorDelete').onclick=deletePerson;$('edito
 $('editorOverlay').addEventListener('click',e=>{if(e.target===$('editorOverlay'))closeEditor()});
 function showDirectory(){const box=$('directoryItems');box.replaceChildren();const query=$('directorySearch').value.toLowerCase().trim();const sorted=ids.filter(id=>(String(db[id].name?.ru||'')+' '+String(db[id].name?.en||'')).toLowerCase().includes(query)).sort((a,b)=>surnameKey(a).localeCompare(surnameKey(b),lang)||name(a).localeCompare(name(b),lang));for(const id of sorted){const b=document.createElement('button');b.textContent=directoryName(id);b.onclick=()=>{$('directoryPanel').classList.remove('open');center=id;selected=id;collapsed.clear();expanded.clear();render();centerOn(id);choose(id)};
 const row=document.createElement('div');row.className='directory-row';row.append(b);const edit=document.createElement('button');edit.textContent='✎';edit.title=lang==='ru'?'Редактировать всю информацию о персоне':'Edit person details';edit.onclick=()=>editPerson(id);row.append(edit);box.append(row)}$('directoryTitle').textContent=(lang==='ru'?'📋 Фамильный список персон':'📋 Family directory')+' ('+sorted.length+')'}
-$('directory').onclick=()=>{$('directoryPanel').classList.add('open');showDirectory();$('directorySearch').focus()};$('directoryClose').onclick=()=>$('directoryPanel').classList.remove('open');$('directorySearch').oninput=showDirectory;$('exportDatabase').onclick=exportDatabase;$('exportJson').onclick=exportJson;
+$('directory').onclick=()=>{if(panoramaCommand('directoryOpen'))return;$('directoryPanel').classList.add('open');showDirectory();$('directorySearch').focus()};$('directoryClose').onclick=()=>$('directoryPanel').classList.remove('open');$('directorySearch').oninput=showDirectory;$('exportDatabase').onclick=exportDatabase;$('exportJson').onclick=exportJson;
 $('importJson').onclick = null; /* PUBLIC_READONLY_2416 */
 $('importJsonFile').onchange = async function () { /* PUBLIC_READONLY_2416 */ return; 
   const file = this.files[0];
@@ -1858,8 +2296,19 @@ if (confirm(
   }
 };
 
-$('back').onclick=goHome;
-$('plus').onclick=()=>svg.transition().call(zoom.scaleBy,1.25);$('minus').onclick=()=>svg.transition().call(zoom.scaleBy,.8);$('fit').onclick=fit;$('lang').onchange=e=>{lang=e.target.value;try{localStorage.setItem('smagarinsky-language',lang)}catch(e){}document.documentElement.lang=lang;$('directory').textContent=lang==='en'?'📋 Family directory':'📋 Фамильный список персон';if($('directoryPanel').classList.contains('open'))showDirectory();$('search').placeholder=lang==='en'?'Search relatives…':'Поиск родственника…';$('back').textContent=lang==='en'?'↶ Back to tree':'↶ К дереву';document.querySelector('.hint').textContent=lang==='en'?'Three generations · 🌲 expands the next generation':'Три поколения: родители, персона, дети · 🌲 раскрывает следующее поколение';render(true)};const results=$('results');$('search').oninput=e=>{const q=e.target.value.trim().toLowerCase();results.replaceChildren();if(q.length<2){results.style.display='none';return}const found=ids.filter(id=>[db[id].name?.ru,db[id].name?.en].some(x=>String(x||'').toLowerCase().includes(q))).slice(0,30);for(const id of found){const b=document.createElement('button');b.textContent=directoryName(id);b.onclick=()=>{choose(id);results.style.display='none';$('search').value=''};results.append(b)}results.style.display=found.length?'block':'none'};/* PUBLIC_TITLE_I18N_2417_2 */
+$('back').onclick=()=>{
+    if(panoramaActive())closePanorama();
+    else goHome();
+};
+$('plus').onclick=()=>{
+    if(!panoramaCommand("plus"))
+        svg.transition().call(zoom.scaleBy,1.25);
+};$('minus').onclick=()=>{
+    if(!panoramaCommand("minus"))
+        svg.transition().call(zoom.scaleBy,.8);
+};$('fit').onclick=()=>{
+    if(!panoramaCommand("fit"))fit();
+};$('lang').onchange=e=>{lang=e.target.value;try{localStorage.setItem('smagarinsky-language',lang)}catch(e){}document.documentElement.lang=lang;$('directory').textContent=lang==='en'?'📋 Family directory':'📋 Фамильный список персон';if($('directoryPanel').classList.contains('open'))showDirectory();$('search').placeholder=lang==='en'?'Search relatives…':'Поиск родственника…';$('back').textContent=lang==='en'?'↶ Back to tree':'↶ К дереву';document.querySelector('.hint').textContent=lang==='en'?'Three generations · 🌲 expands the next generation':'Три поколения: родители, персона, дети · 🌲 раскрывает следующее поколение';render(true)};const results=$('results');$('search').oninput=e=>{const q=e.target.value.trim().toLowerCase();results.replaceChildren();if(q.length<2){results.style.display='none';return}const found=ids.filter(id=>[db[id].name?.ru,db[id].name?.en].some(x=>String(x||'').toLowerCase().includes(q))).slice(0,30);for(const id of found){const b=document.createElement('button');b.textContent=directoryName(id);b.onclick=()=>{choose(id);results.style.display='none';$('search').value=''};results.append(b)}results.style.display=found.length?'block':'none'};/* PUBLIC_TITLE_I18N_2417_2 */
 function updatePublicTitle(){
     const en = lang === 'en';
 

@@ -1107,7 +1107,7 @@ function openPanorama(){
             "load",panoramaSyncLanguage
         );
 
-        panoramaFrame.src="panorama-test.html?embedded=1&v=20261210-07";
+        panoramaFrame.src="panorama-test.html?embedded=1&v=20261211-UX005";
 
         $("stage").appendChild(panoramaFrame);
     }
@@ -2260,9 +2260,31 @@ function validateBackup(data) {
 
 $('addPerson').onclick=addPerson;$('editorDelete').onclick=deletePerson;$('editorForm').onsubmit=savePerson;$('editorClose').onclick=closeEditor;$('editorCancel').onclick=closeEditor;$('editorReset').onclick=resetPerson;
 $('editorOverlay').addEventListener('click',e=>{if(e.target===$('editorOverlay'))closeEditor()});
-function showDirectory(){const box=$('directoryItems');box.replaceChildren();const query=$('directorySearch').value.toLowerCase().trim();const sorted=ids.filter(id=>(String(db[id].name?.ru||'')+' '+String(db[id].name?.en||'')).toLowerCase().includes(query)).sort((a,b)=>surnameKey(a).localeCompare(surnameKey(b),lang)||name(a).localeCompare(name(b),lang));for(const id of sorted){const b=document.createElement('button');b.textContent=directoryName(id);b.onclick=()=>{$('directoryPanel').classList.remove('open');center=id;selected=id;collapsed.clear();expanded.clear();render();centerOn(id);choose(id)};
+function showDirectory(){const box=$('directoryItems');box.replaceChildren();const query=$('directorySearch').value.toLowerCase().trim();const sorted=ids.filter(id=>(String(db[id].name?.ru||'')+' '+String(db[id].name?.en||'')).toLowerCase().includes(query)).sort((a,b)=>surnameKey(a).localeCompare(surnameKey(b),lang)||name(a).localeCompare(name(b),lang));for(const id of sorted){const b=document.createElement('button');b.textContent=directoryName(id);b.onclick=()=>{
+    if(panoramaActive()){
+        const api=panoramaFrame?.contentWindow?.PanoramaPreview;
+
+        if(!api || typeof api.focusPerson!=="function"){
+            console.warn("Panorama focus is not ready");
+            return;
+        }
+
+        $('directoryPanel').classList.remove('open');
+        api.focusPerson(id);
+        return;
+    }
+
+    $('directoryPanel').classList.remove('open');
+    center=id;
+    selected=id;
+    collapsed.clear();
+    expanded.clear();
+    render();
+    centerOn(id);
+    choose(id);
+};
 const row=document.createElement('div');row.className='directory-row';row.append(b);const edit=document.createElement('button');edit.textContent='✎';edit.title=lang==='ru'?'Редактировать всю информацию о персоне':'Edit person details';edit.onclick=()=>editPerson(id);row.append(edit);box.append(row)}$('directoryTitle').textContent=(lang==='ru'?'📋 Фамильный список персон':'📋 Family directory')+' ('+sorted.length+')'}
-$('directory').onclick=()=>{if(panoramaCommand('directoryOpen'))return;$('directoryPanel').classList.add('open');showDirectory();$('directorySearch').focus()};$('directoryClose').onclick=()=>$('directoryPanel').classList.remove('open');$('directorySearch').oninput=showDirectory;$('exportDatabase').onclick=exportDatabase;$('exportJson').onclick=exportJson;
+$('directory').onclick=()=>{$('directoryPanel').classList.add('open');showDirectory();$('directorySearch').focus()};$('directoryClose').onclick=()=>$('directoryPanel').classList.remove('open');$('directorySearch').oninput=showDirectory;$('exportDatabase').onclick=exportDatabase;$('exportJson').onclick=exportJson;
 $('importJson').onclick = null; /* PUBLIC_READONLY_2416 */
 $('importJsonFile').onchange = async function () { /* PUBLIC_READONLY_2416 */ return; 
   const file = this.files[0];

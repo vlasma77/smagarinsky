@@ -1074,7 +1074,7 @@ info.append(strong,details,close);
     };
 
     window.PanoramaPreview={
-        result,model,generations,blocks,layout
+        result,model,generations,blocks,layout,focusPerson
     };
 
 

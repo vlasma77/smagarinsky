@@ -764,50 +764,11 @@ info.append(strong,details,close);
         updateMiniLanguage();
     };
 
-    let detailLevel="detail";
-
-    function updateSemanticZoom(){
-
-        if(svg.clientWidth<=0 ||
-           svg.clientHeight<=0 ||
-           view.w<=0 ||
-           view.h<=0)
-            return;
-
-        const scale=Math.min(
-            svg.clientWidth/view.w,
-            svg.clientHeight/view.h
-        );
-
-        const cardWidth=
-            layout.options.cardWidth*scale;
-
-        const next=cardWidth<60
-            ?"overview"
-            :cardWidth<140
-                ?"medium"
-                :"detail";
-
-        if(next===detailLevel &&
-           svg.getAttribute("data-detail")===next)
-            return;
-
-        detailLevel=next;
-
-        svg.setAttribute("data-detail",next);
-
-        if(next!=="overview"){
-            for(const [id,group] of personCards){
-                renderCardText(
-                    group,positions.get(id)
-                );
-            }
-        }
-    }
+    svg.setAttribute("data-detail","detail");
 
     function apply(){
 
-        updateSemanticZoom();
+        
 
         updateMiniMap();
 

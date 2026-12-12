@@ -9,7 +9,7 @@ const init=()=>{
 
  if(!header||!toggle||!menu)return;
 
- const ids=["directory","kinshipButton","back","panoramaButton","panoramaMain","panoramaBranch","plus","minus","fit"];
+ const ids=["directory","back","panoramaButton","panoramaMain","panoramaBranch","plus","minus","fit"];
  const buttons=ids.map(id=>document.getElementById(id));
 
  if(buttons.some(b=>!b))return;
@@ -140,7 +140,7 @@ const init=()=>{
 
   if(!clicked)return;
 
-  if(["directory","kinshipButton","back","panoramaButton","panoramaMain","panoramaBranch"].includes(clicked.id)){
+  if(["directory","back","panoramaButton","panoramaMain","panoramaBranch"].includes(clicked.id)){
    close();
   }
  });

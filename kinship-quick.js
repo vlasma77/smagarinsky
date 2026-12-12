@@ -1,7 +1,7 @@
 (function () {
     "use strict";
 
-    const storageKey = "smagarinsky-my-person";
+
 
     function getLang() {
         return document.getElementById("lang")?.value === "en"
@@ -27,52 +27,10 @@
             id;
     }
 
-    let myPerson = null;
-
-    try {
-        const saved = localStorage.getItem(storageKey);
-        if (validPerson(saved)) myPerson = saved;
-    } catch (error) {}
-
-    function getMyPerson() {
-        return validPerson(myPerson) ? myPerson : null;
-    }
-
-    function setMyPerson(id) {
-        if (!validPerson(id)) return false;
-
-        myPerson = id;
-
-        try {
-            localStorage.setItem(storageKey, id);
-        } catch (error) {}
-
-        return true;
-    }
-
-
-    // UX-001: reference person from direct link.
-    const directId = new URLSearchParams(
-        window.location.search
-    ).get("person");
-
-    if (validPerson(directId)) {
-        setMyPerson(directId);
-    }
-
-    function clearMyPerson() {
-        myPerson = null;
-
-        try {
-            localStorage.removeItem(storageKey);
-        } catch (error) {}
-    }
-
-    function openRelationship(id) {
-        const reference = getMyPerson();
+    function openRelationship(reference,id) {
         const en = getLang() === "en";
 
-        if (!reference || !validPerson(id)) {
+        if (!validPerson(reference) || !validPerson(id)) {
             return false;
         }
 
@@ -191,9 +149,6 @@
     }
 
     window.KinshipQuick = {
-        getMyPerson,
-        setMyPerson,
-        clearMyPerson,
         personName,
         openRelationship
     };

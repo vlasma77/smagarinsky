@@ -1,42 +1,40 @@
 window.documentsIndex = {
   "person_ginda_shevel_1900": [
     {
-        "title":  {
-                      "ru":  "Архив Прилук, 1923 год",
-                      "en":  "Priluki Archive, 1923"
-                  },
-        "url":  "архив прилуки 1923г.jpg",
-        "type":  "image"
+      "title": {
+        "ru": "Архив Прилук, 1923 год",
+        "en": "Priluki Archive, 1923"
+      },
+      "url": "архив прилуки 1923г.jpg",
+      "type": "image"
     },
     {
-        "title":  {
-                      "ru":  "Архив Прилук — документ 2",
-                      "en":  "Priluki Archive — Document 2"
-                  },
-        "url":  "архив прилуки-2.jpg",
-        "type":  "image"
+      "title": {
+        "ru": "Архив Прилук — документ 2",
+        "en": "Priluki Archive — Document 2"
+      },
+      "url": "архив прилуки-2.jpg",
+      "type": "image"
     }
-],
-
+  ],
   "person_bagrat_mesropian": [
     {
-        "title":  {
-                      "ru":  "В парке Офакима, ориентировочно 1995",
-                      "en":  "In Ofakim Park, approximately 1995"
-                  },
-        "url":  "В парке Офакима, ориентировочно 1995.jpg",
-        "type":  "image"
+      "title": {
+        "ru": "В парке Офакима, ориентировочно 1995",
+        "en": "In Ofakim Park, approximately 1995"
+      },
+      "url": "В парке Офакима, ориентировочно 1995.jpg",
+      "type": "image"
     },
     {
-        "title":  {
-                      "ru":  "Семейный ужин, Офаким, Израиль",
-                      "en":  "Family dinner, Ofakim, Israel"
-                  },
-        "url":  "Семейный ужин, Офаким, Израиль.jpg",
-        "type":  "image"
+      "title": {
+        "ru": "Семейный ужин, Офаким, Израиль",
+        "en": "Family dinner, Ofakim, Israel"
+      },
+      "url": "Семейный ужин, Офаким, Израиль.jpg",
+      "type": "image"
     }
-]
-,
+  ],
   "person_ileya_rubin": [
     {
       "url": "Рубины.pdf",
@@ -1615,14 +1613,6 @@ window.documentsIndex = {
       }
     },
     {
-      "url": "весёлая семейка.jpg",
-      "type": "image",
-      "title": {
-        "ru": "весёлая семейка",
-        "en": "a cheerful family"
-      }
-    },
-    {
       "url": "Владимир со своими сестрами.jpg",
       "type": "image",
       "title": {
@@ -2054,14 +2044,6 @@ window.documentsIndex = {
       "title": {
         "ru": "2003г",
         "en": "2003"
-      }
-    },
-    {
-      "url": "24_весёлая семейка.jpg",
-      "type": "image",
-      "title": {
-        "ru": "весёлая семейка",
-        "en": "a cheerful family"
       }
     },
     {
@@ -7508,5 +7490,22 @@ window.documentsIndex = {
       }
     }
   ],
-  "person_pesya_malka_1902": [{"url":"Архивная запись о смерти Песя Малка 1908 год- 6,5 лет.jpg","type":"image","title":{"ru":"Архивная запись о смерти Песи-Малки, 1908 год","en":"Death record of Pesya-Malka, 1908"}},{"url":"запись о смерти Песя-Малка Смагаринской.jpg","type":"image","title":{"ru":"Запись о смерти Песи-Малки Смагаринской","en":"Death record of Pesya-Malka Smagarinskaya"}}]
+  "person_pesya_malka_1902": [
+    {
+      "url": "Архивная запись о смерти Песя Малка 1908 год- 6,5 лет.jpg",
+      "type": "image",
+      "title": {
+        "ru": "Архивная запись о смерти Песи-Малки, 1908 год",
+        "en": "Death record of Pesya-Malka, 1908"
+      }
+    },
+    {
+      "url": "запись о смерти Песя-Малка Смагаринской.jpg",
+      "type": "image",
+      "title": {
+        "ru": "Запись о смерти Песи-Малки Смагаринской",
+        "en": "Death record of Pesya-Malka Smagarinskaya"
+      }
+    }
+  ]
 };

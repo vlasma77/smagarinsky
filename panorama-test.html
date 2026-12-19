@@ -401,6 +401,23 @@ html.embedded #status:not(.panorama-error){
 }
 </style>
 
+<style>
+/* UX-010 branch control */
+
+#map .person .panorama-branch-control{
+    cursor:pointer;
+}
+
+#map:not([data-detail="detail"])
+.person .panorama-branch-control{
+    display:none;
+}
+
+#map .person .panorama-branch-control:focus-visible
+.ux010-branch-button{
+    filter:brightness(1.35);
+}
+</style>
 </head>
 <body>
 
@@ -463,7 +480,7 @@ html.embedded #status:not(.panorama-error){
 <script src="panorama-generations.js"></script>
 <script src="panorama-family-blocks.js"></script>
 <script src="panorama-layout.js"></script>
-<script src="panorama-preview.js?v=20261212-UX006"></script>
+<script src="panorama-preview.js?v=20261219-UX009-M01"></script>
 <script src="tree-language-buttons.js"></script>
 
 </body>

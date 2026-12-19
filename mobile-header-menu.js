@@ -9,7 +9,7 @@ const init=()=>{
 
  if(!header||!toggle||!menu)return;
 
- const ids=["directory","back","panoramaButton","panoramaMain","panoramaBranch","plus","minus","fit"];
+ const ids=["directory","back","panoramaButton","panoramaMain","panoramaBranch","ux009BackToSelf","ux009SelectMyself","plus","minus","fit"];
  const buttons=ids.map(id=>document.getElementById(id));
 
  if(buttons.some(b=>!b))return;
@@ -31,7 +31,7 @@ const init=()=>{
  zoomGroup.className="mobile-zoom-controls";
  zoomGroup.setAttribute("role","group");
 
- const originalZoom=buttons.slice(6).map(b=>({
+ const originalZoom=buttons.slice(7).map(b=>({
   html:b.innerHTML,
   title:b.getAttribute("title"),
   aria:b.getAttribute("aria-label")
@@ -74,7 +74,7 @@ const init=()=>{
    en?"Tree zoom":"\u041c\u0430\u0441\u0448\u0442\u0430\u0431 \u0434\u0435\u0440\u0435\u0432\u0430"
   );
 
-  buttons.slice(6).forEach((b,i)=>{
+  buttons.slice(7).forEach((b,i)=>{
    const symbol=document.createElement("span");
    symbol.className="mobile-zoom-symbol";
    symbol.textContent=symbols[i];
@@ -91,7 +91,7 @@ const init=()=>{
  };
 
  const restoreZoomLabels=()=>{
-  buttons.slice(6).forEach((b,i)=>{
+  buttons.slice(7).forEach((b,i)=>{
    const original=originalZoom[i];
    b.innerHTML=original.html;
 
@@ -112,8 +112,8 @@ const init=()=>{
   close();
 
   if(media.matches){
-   buttons.slice(0,6).forEach(b=>menu.appendChild(b));
-   buttons.slice(6).forEach(b=>zoomGroup.appendChild(b));
+   buttons.slice(0,7).forEach(b=>menu.appendChild(b));
+   buttons.slice(7).forEach(b=>zoomGroup.appendChild(b));
 
    menu.appendChild(zoomGroup);
 
@@ -140,7 +140,7 @@ const init=()=>{
 
   if(!clicked)return;
 
-  if(["directory","back","panoramaButton","panoramaMain","panoramaBranch"].includes(clicked.id)){
+  if(["directory","back","panoramaButton","panoramaMain","panoramaBranch","ux009BackToSelf","ux009SelectMyself"].includes(clicked.id)){
    close();
   }
  });

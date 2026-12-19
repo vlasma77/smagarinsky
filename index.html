@@ -630,7 +630,7 @@ body.panorama-mode #status{
         <span class="brand-title-text">ЛЕТОПИСЬ ПОКОЛЕНИЙ</span>
         <span class="brand-surname">СМАГАРИНСКИЕ</span>
         <span class="brand-version">Версия 3.0</span>
-    </h1><select id="lang"><option value="ru">RU</option><option value="en">EN</option></select><button id="mobileMenuToggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobileMenu" style="display:none">☰</button><div class="brand-toolbar"><input id="search" placeholder="Поиск родственника…" aria-label="Поиск"><button id="directory">📋 Фамильный список персон</button><button id="panoramaMain" type="button" hidden>Main tree</button><button id="panoramaBranch" type="button" hidden>Separate branch</button><button id="panoramaButton" type="button">Panorama</button><button id="kinshipButton" type="button" hidden style="display:none!important">🔗 Родственные связи</button><button id="back">↶ К дереву</button><button id="plus">＋</button><button id="minus">－</button><button id="fit">⤢</button><span id="status"></span></div><div id="mobileMenu" hidden></div></header><div id="app" class="panel-closed"><section id="stage"><div id="results"></div><svg id="svg" aria-label="Семейное дерево"></svg><div class="hint">Три поколения: родители, персона, дети · 🌲 раскрывает следующее поколение</div></section><aside id="panel" class="closed"></aside></div><div id="directoryPanel" role="dialog" aria-label="Family directory"><div class="bar"><h2 id="directoryTitle" style="flex:1;margin:0">Фамильный список персон</h2><button id="directoryClose">✕</button></div><input id="directorySearch" placeholder="Фильтр по имени или фамилии" style="margin-bottom:12px"><div class="bar"><button id="addPerson" type="button">＋ Добавить персону</button><button id="exportDatabase">⬇ Скачать обновлённую базу (database.js)</button><button id="exportJson">⬇ Резервная копия JSON</button><button id="importJson" type="button">⬆ Подготовить восстановление JSON</button><input id="importJsonFile" type="file" accept=".json,application/json" hidden></div><div id="directoryItems"></div></div><div id="editorOverlay" role="dialog" aria-modal="true" aria-labelledby="editorTitle"><div id="editor"><div class="bar"><h2 id="editorTitle" style="flex:1;margin:0">Редактирование персоны</h2><button id="editorClose" type="button">✕ Закрыть</button></div><p class="help">Изменения сохраняются в этом браузере. Для переноса на сайт скачайте обновлённую базу database.js. Исходный файл на сайте не изменяется.</p><form id="editorForm"><div id="editorGrid"></div><p id="editorMessage" role="alert"></p><div class="bar"><button type="submit">✓ Сохранить изменения</button><button type="button" id="editorDelete" class="danger">🗑 Удалить персону</button><button type="button" id="editorReset" class="danger">↶ Восстановить исходную запись</button><button type="button" id="editorCancel">Отмена</button></div></form></div></div><div id="kinshipOverlay" role="dialog" aria-modal="true" aria-labelledby="kinshipTitle"><div id="kinshipDialog"><div class="bar"><h2 id="kinshipTitle">Родственные связи</h2><button id="kinshipClose" type="button" title="Закрыть / Close" aria-label="Закрыть / Close">✕</button></div><label for="kinshipPerson1">Первая персона</label><input id="kinshipPerson1" type="text" autocomplete="off" placeholder="Начните вводить имя"><div id="kinshipSuggestions1"></div><label for="kinshipPerson2">Вторая персона</label><input id="kinshipPerson2" type="text" autocomplete="off" placeholder="Начните вводить имя"><div id="kinshipSuggestions2"></div><label for="kinshipMode">Режим поиска</label><select id="kinshipMode"><option value="blood">Только кровное родство</option><option value="all">Все связи, включая браки</option></select><div class="bar"><button id="kinshipFind" type="button">Найти связь</button></div><div id="kinshipResults" aria-live="polite"></div></div></div><script src="database.js"></script><script src="family-union-routing.js"></script><script src="kinship.js"></script><script src="kinship-search.js"></script><script src="kinship-i18n.js"></script><script src="kinship-autocomplete.js"></script><script src="kinship-tree-diagram.js"></script><script src="kinship-results.js"></script><script src="kinship-relationship.js"></script>
+    </h1><select id="lang"><option value="ru">RU</option><option value="en">EN</option></select><button id="mobileMenuToggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobileMenu" style="display:none">☰</button><div class="brand-toolbar"><input id="search" placeholder="Поиск родственника…" aria-label="Поиск"><button id="directory">📋 Фамильный список персон</button><button id="panoramaMain" type="button" hidden>Main tree</button><button id="panoramaBranch" type="button" hidden>Separate branch</button><button id="ux009BackToSelf" type="button" hidden>Back to me</button><button id="ux009SelectMyself" type="button" hidden>Select myself</button><button id="panoramaButton" type="button">Panorama</button><button id="kinshipButton" type="button" hidden style="display:none!important">🔗 Родственные связи</button><button id="back">↶ К дереву</button><button id="plus">＋</button><button id="minus">－</button><button id="fit">⤢</button><span id="status"></span></div><div id="mobileMenu" hidden></div></header><div id="app" class="panel-closed"><section id="stage"><div id="results"></div><svg id="svg" aria-label="Семейное дерево"></svg><div class="hint">Три поколения: родители, персона, дети · 🌲 раскрывает следующее поколение</div></section><aside id="panel" class="closed"></aside></div><div id="directoryPanel" role="dialog" aria-label="Family directory"><div class="bar"><h2 id="directoryTitle" style="flex:1;margin:0">Фамильный список персон</h2><button id="directoryClose">✕</button></div><input id="directorySearch" placeholder="Фильтр по имени или фамилии" style="margin-bottom:12px"><div class="bar"><button id="addPerson" type="button">＋ Добавить персону</button><button id="exportDatabase">⬇ Скачать обновлённую базу (database.js)</button><button id="exportJson">⬇ Резервная копия JSON</button><button id="importJson" type="button">⬆ Подготовить восстановление JSON</button><input id="importJsonFile" type="file" accept=".json,application/json" hidden></div><div id="directoryItems"></div></div><div id="editorOverlay" role="dialog" aria-modal="true" aria-labelledby="editorTitle"><div id="editor"><div class="bar"><h2 id="editorTitle" style="flex:1;margin:0">Редактирование персоны</h2><button id="editorClose" type="button">✕ Закрыть</button></div><p class="help">Изменения сохраняются в этом браузере. Для переноса на сайт скачайте обновлённую базу database.js. Исходный файл на сайте не изменяется.</p><form id="editorForm"><div id="editorGrid"></div><p id="editorMessage" role="alert"></p><div class="bar"><button type="submit">✓ Сохранить изменения</button><button type="button" id="editorDelete" class="danger">🗑 Удалить персону</button><button type="button" id="editorReset" class="danger">↶ Восстановить исходную запись</button><button type="button" id="editorCancel">Отмена</button></div></form></div></div><div id="kinshipOverlay" role="dialog" aria-modal="true" aria-labelledby="kinshipTitle"><div id="kinshipDialog"><div class="bar"><h2 id="kinshipTitle">Родственные связи</h2><button id="kinshipClose" type="button" title="Закрыть / Close" aria-label="Закрыть / Close">✕</button></div><label for="kinshipPerson1">Первая персона</label><input id="kinshipPerson1" type="text" autocomplete="off" placeholder="Начните вводить имя"><div id="kinshipSuggestions1"></div><label for="kinshipPerson2">Вторая персона</label><input id="kinshipPerson2" type="text" autocomplete="off" placeholder="Начните вводить имя"><div id="kinshipSuggestions2"></div><label for="kinshipMode">Режим поиска</label><select id="kinshipMode"><option value="blood">Только кровное родство</option><option value="all">Все связи, включая браки</option></select><div class="bar"><button id="kinshipFind" type="button">Найти связь</button></div><div id="kinshipResults" aria-live="polite"></div></div></div><script src="database.js"></script><script src="family-union-routing.js"></script><script src="kinship.js"></script><script src="kinship-search.js"></script><script src="kinship-i18n.js"></script><script src="kinship-autocomplete.js"></script><script src="kinship-tree-diagram.js"></script><script src="kinship-results.js"></script><script src="kinship-relationship.js"></script>
 <script src="kinship-status.js"></script>
 <script src="family-navigation-history.js"></script><script src="kinship-graph.js"></script><script src="kinship-family-diagram.js"></script>
 <script src="kinship-mixed-relationship.js"></script>
@@ -994,14 +994,213 @@ function render(keepView=false){
  }
   }
  linkG.selectAll('path').data(paths).join('path').attr('class',d=>'link '+(d.type==='marriage'?'marriage':'')).attr('d',d=>d.d);
- const nodes=[...pos].map(([id,p])=>({id,...p}));const n=nodeG.selectAll('g.person').data(nodes,d=>d.id).join(enter=>{const g=enter.append('g').attr('class','person').attr('tabindex',0).attr('role','button');g.append('rect').attr('x',-96).attr('y',-34).attr('width',192).attr('height',68).attr('rx',10);g.append('image').attr('x',-89).attr('y',-24).attr('width',48).attr('height',48).attr('preserveAspectRatio','xMidYMid slice').attr('pointer-events','none');g.append('text').attr('text-anchor','middle');g.append('title');g.append('g').attr('class','branch-toggle').append('text').attr('x',85).attr('y',-20).attr('text-anchor','middle');return g});
+ const nodes=[...pos].map(([id,p])=>({id,...p}));const n=nodeG.selectAll('g.person').data(nodes,d=>d.id).join(enter=>{const g=enter.append('g').attr('class','person').attr('tabindex',0).attr('role','button');g.append('rect').attr('x',-96).attr('y',-34).attr('width',192).attr('height',68).attr('rx',10);g.append('image').attr('x',-89).attr('y',-24).attr('width',48).attr('height',48).attr('preserveAspectRatio','xMidYMid slice').attr('pointer-events','none');g.append('text').attr('text-anchor','middle');g.append('title');const branch=g.append('g')
+    .attr('class','branch-toggle ux010-standard')
+    .attr('transform','translate(78,-44)');
+
+branch.append('path')
+    .attr('d','M5 0 H20 Q25 0 25 5 V20 Q25 25 20 25 H5 Q0 25 0 20 V5 Q0 0 5 0 Z')
+    .attr('style','fill:#344E41;stroke:#B18B50;stroke-width:1.5;pointer-events:all');
+
+branch.append('path')
+    .attr('d','M9 4 H16 V9 H9 Z M12.5 9 V13 M5 13 H20 M5 13 V17 M12.5 13 V17 M20 13 V17 M3 17 H7 V22 H3 Z M10.5 17 H14.5 V22 H10.5 Z M18 17 H22 V22 H18 Z')
+    .attr('style','fill:none;stroke:white;stroke-width:1.3;stroke-linejoin:round;stroke-linecap:round;pointer-events:none');
+
+branch.append('path')
+    .attr('class','ux010-expanded-mark')
+    .attr('d','M18 5 H22')
+    .attr('style','stroke:white;stroke-width:2;stroke-linecap:round;pointer-events:none');
+
+branch.append('title');return g});
  n.attr('transform',d=>`translate(${d.x},${d.y})`).classed('selected',d=>d.id===selected).on('click',(e,d)=>choose(d.id)).on('keydown',(e,d)=>{if(e.key==='Enter')choose(d.id)});
  n.select('rect').attr('fill',d=>(db[d.id].isDeceased===true || /[-–—]\s*(?:\d{1,2}\.\d{1,2}\.)?\d{4}\s*$|[-–—]\s*\?\s*$/.test(db[d.id].years||''))?'#49515d':db[d.id].gender==='female'?'#884f78':'#346b85').attr('stroke',d=>(db[d.id].isDeceased===true || /[-–—]\s*(?:\d{1,2}\.\d{1,2}\.)?\d{4}\s*$|[-–—]\s*\?\s*$/.test(db[d.id].years||''))?'#1c2028':db[d.id].gender==='female'?'#f3a9d0':'#8dcaff');
  n.select('image').attr('href',d=>db[d.id].mainPhoto|| (db[d.id].gender==='female'?'assets/female.svg':'assets/male.svg')).style('display','block');
  n.select('text').attr('transform','translate(22,0)').each(function(d){const t=d3.select(this);t.selectAll('*').remove();let words=name(d.id).split(/\s+/),lines=[],line='';for(const word of words){if((line+' '+word).length>20&&line){lines.push(line);line=word}else line+=(line?' ':'')+word}if(line)lines.push(line);lines.slice(0,3).forEach((v,i)=>t.append('tspan').attr('x',0).attr('y',-11+i*15).text(v))});
- n.select('title').text(d=>name(d.id));n.select('.branch-toggle').style('display',d=>(children(d.id).length||(!isDescendantBranch(d.id)&&parents(d.id).length))?'block':'none').on('click',(e,d)=>{e.stopPropagation();if(!isDescendantBranch(d.id)){openPersonBranch(d.id);return;}if(d.id===center){if(collapsed.has(d.id))collapsed.delete(d.id);else collapsed.add(d.id)}else if(expanded.has(d.id)){expanded.delete(d.id);collapsed.add(d.id)}else{expanded.add(d.id);collapsed.delete(d.id)}render(true)});n.select('.branch-toggle text').text(d=>expanded.has(d.id)?'🌳':'🌲');
+ n.select('title').text(d=>name(d.id));n.select('.branch-toggle').style('display',d=>(children(d.id).length||(!isDescendantBranch(d.id)&&parents(d.id).length))?'block':'none').on('click',(e,d)=>{e.stopPropagation();if(!isDescendantBranch(d.id)){openPersonBranch(d.id);return;}if(d.id===center){if(collapsed.has(d.id))collapsed.delete(d.id);else collapsed.add(d.id)}else if(expanded.has(d.id)){expanded.delete(d.id);collapsed.add(d.id)}else{expanded.add(d.id);collapsed.delete(d.id)}/* BUG-002: preserve clicked card position */
+svg.interrupt();
+
+const view=d3.zoomTransform(svg.node());
+const anchor=view.apply([d.x,d.y]);
+
+render(true);
+
+const updated=nodeG.selectAll('g.person')
+    .filter(p=>p.id===d.id);
+
+if(!updated.empty()){
+    const p=updated.datum();
+
+    svg.call(
+        zoom.transform,
+        d3.zoomIdentity
+            .translate(
+                anchor[0]-p.x*view.k,
+                anchor[1]-p.y*view.k
+            )
+            .scale(view.k)
+    );
+}
+});n.select('.ux010-expanded-mark')
+    .style('display',d=>isDescendantBranch(d.id)&&(d.id===center?!collapsed.has(d.id):expanded.has(d.id))?'block':'none');
+
+n.select('.branch-toggle title')
+    .text(lang==='en'?'Show family relationships':'Показать родственные связи');
  $('status').textContent=(`${ids.length} ${lang==='en'?'people':'персон'} · ${nodes.length} ${lang==='en'?'visible':'на схеме'}`);
  if(!keepView)fit();if(!$('panel').classList.contains('closed'))showDetails();
+}
+
+/* UX-009: Personal identity storage */
+
+const ux009SelfKey="smagarinsky-self-person";
+
+function ux009GetSelf(){
+    try{
+        const id=localStorage.getItem(ux009SelfKey);
+        return ids.includes(id)?id:null;
+    }catch(e){
+        return null;
+    }
+}
+
+function ux009SaveSelf(id){
+    if(!ids.includes(id))return false;
+
+    try{
+        localStorage.setItem(ux009SelfKey,id);
+        return true;
+    }catch(e){
+        return false;
+    }
+}
+
+function ux009ClearSelf(){
+    try{
+        localStorage.removeItem(ux009SelfKey);
+        return true;
+    }catch(e){
+        return false;
+    }
+}
+
+/* UX-009: Personal identity dialog */
+
+function ux009ShowDialog(candidate,onChoose,onSkip){
+    if(document.getElementById("ux009Dialog"))return;
+
+    const ru=lang==="ru";
+
+    const dialog=document.createElement("dialog");
+    dialog.id="ux009Dialog";
+    dialog.style.cssText=
+        "width:min(420px,90vw);padding:24px;"+
+        "background:#F5F0E6;color:#40352B;"+
+        "border:1px solid #B18B50;border-radius:12px;"+
+        "box-shadow:0 12px 40px #0005;";
+
+    const heading=document.createElement("h2");
+    heading.textContent=ru
+        ?"Найдите себя в семейном дереве"
+        :"Find yourself in the family tree";
+    heading.style.cssText=
+        "color:#344E41;margin:0 0 18px;font-size:21px;";
+
+    const message=document.createElement("p");
+
+    const valid=ids.includes(candidate);
+
+    message.textContent=valid
+        ?(ru?"Вы — ":"Are you ")+name(candidate)+"?"
+        :(ru
+            ?"Выберите свою персону, чтобы панорама открывалась на ней."
+            :"Select yourself to center the panorama on your card.");
+
+    dialog.append(heading,message);
+
+    function finish(callback){
+        dialog.close();
+        dialog.remove();
+        callback();
+    }
+
+    function addButton(label,action,primary=false){
+        const button=document.createElement("button");
+        button.type="button";
+        button.textContent=label;
+        button.style.cssText=
+            "display:block;width:100%;margin-top:10px;"+
+            "padding:12px;border:1px solid #B18B50;"+
+            "border-radius:7px;cursor:pointer;"+
+            (primary
+                ?"background:#344E41;color:white;"
+                :"background:white;color:#40352B;");
+
+        button.onclick=()=>finish(action);
+        dialog.append(button);
+    }
+
+    if(valid){
+        addButton(
+            ru?"Да, это я":"Yes, this is me",
+            ()=>onChoose(candidate),true
+        );
+    }
+
+    addButton(
+        valid
+            ?(ru?"Выбрать другую персону":"Select another person")
+            :(ru?"Выбрать себя":"Find myself"),
+        ()=>onChoose(null),!valid
+    );
+
+    addButton(
+        ru?"Продолжить без персонализации"
+          :"Continue without personalization",
+        onSkip
+    );
+
+    dialog.addEventListener("cancel",e=>{
+        e.preventDefault();
+        finish(onSkip);
+    });
+
+    document.body.append(dialog);
+    dialog.showModal();
+}
+
+/* UX-009: Self selection mode */
+
+let ux009SelectingSelf=false;
+let ux009SelectionCallback=null;
+
+function ux009OpenDirectory(callback){
+    ux009SelectingSelf=true;
+    ux009SelectionCallback=callback;
+
+    $("directorySearch").value="";
+    $("directoryPanel").classList.add("open");
+
+    showDirectory();
+    $("directorySearch").focus();
+}
+
+function ux009CancelSelection(){
+    ux009SelectingSelf=false;
+    ux009SelectionCallback=null;
+}
+
+function ux009SelectSelf(id){
+    if(!ux009SelectingSelf)return false;
+    if(!ids.includes(id))return true;
+
+    const callback=ux009SelectionCallback;
+
+    ux009CancelSelection();
+
+    $("directoryPanel").classList.remove("open");
+
+    if(callback)callback(id);
+
+    return true;
 }
 
 let panoramaState=null;
@@ -1034,6 +1233,18 @@ function panoramaLabel(){
     document.body.classList.toggle(
         "panorama-mode",active
     );
+
+    $("ux009BackToSelf").hidden=!active;
+    $("ux009SelectMyself").hidden=!active;
+
+    $("ux009BackToSelf").disabled=
+        !(ux009SessionSelf||ux009GetSelf());
+
+    $("ux009BackToSelf").textContent=
+        lang==="en"?"◎ Back to me":"◎ К себе";
+
+    $("ux009SelectMyself").textContent=
+        lang==="en"?"Select myself":"Выбрать себя";
 
     $("panoramaMain").hidden=!active;
     $("panoramaBranch").hidden=!active;
@@ -1080,6 +1291,107 @@ function panoramaSyncLanguage(){
     }
 }
 
+/* UX-009: Panorama personalization */
+
+let ux009SessionSelf=null;
+let ux009Skipped=false;
+
+function ux009CenterPanorama(id){
+    if(!panoramaActive() || !ids.includes(id))
+        return false;
+
+    const api=panoramaFrame?.contentWindow?.PanoramaPreview;
+
+    if(!api)return false;
+
+    api.markSelfPerson(
+        ux009SessionSelf||ux009GetSelf()
+    );
+
+    return api.centerPerson(id)===true;
+}
+
+function ux009ApplySelf(id){
+    if(!ids.includes(id))return;
+
+    ux009SessionSelf=id;
+    ux009Skipped=false;
+    ux009SaveSelf(id); panoramaLabel();
+    ux009CenterPanorama(id);
+}
+
+function ux009InitializePanorama(){
+    if(!panoramaActive())return;
+    if(!panoramaFrame?.contentWindow?.PanoramaPreview)
+        return;
+
+    if(ux007State)return;
+
+    const saved=ux009SessionSelf||ux009GetSelf();
+
+    if(saved){
+        ux009CenterPanorama(saved);
+        return;
+    }
+
+    ux009CenterPanorama(center);
+
+    if(ux009Skipped || ux009SelectingSelf)return;
+
+    const candidate=new URLSearchParams(
+        window.location.search
+    ).get("person");
+
+    ux009ShowDialog(
+        candidate,
+        id=>{
+            if(id){
+                ux009ApplySelf(id);
+            }else{
+                ux009OpenDirectory(ux009ApplySelf);
+            }
+        },
+        ()=>{
+            ux009Skipped=true;
+            ux009CenterPanorama(center);
+        }
+    );
+}
+
+$("ux009BackToSelf").onclick=()=>{
+    const id=ux009SessionSelf||ux009GetSelf();
+    if(id)ux009CenterPanorama(id);
+};
+
+$("ux009SelectMyself").onclick=()=>{
+    if(!panoramaActive()||ux007State)return;
+
+    ux009ShowDialog(
+        ux009SessionSelf||ux009GetSelf(),
+        id=>{
+            if(id){
+                ux009ApplySelf(id);
+            }else{
+                ux009OpenDirectory(ux009ApplySelf);
+            }
+        },
+        ()=>{
+            if(!ux009ClearSelf()){
+                alert(lang==="en"
+                    ?"Unable to clear saved selection."
+                    :"Не удалось удалить сохранённый выбор.");
+                return;
+            }
+
+            ux009SessionSelf=null;
+            ux009Skipped=true;
+
+            ux009CenterPanorama(center);
+            panoramaLabel();
+        }
+    );
+};
+
 function openPanorama(){
 
     if(panoramaActive())return;
@@ -1104,10 +1416,15 @@ function openPanorama(){
         panoramaFrame.title="Family panorama";
 
         panoramaFrame.addEventListener(
-            "load",panoramaSyncLanguage
+            "load",()=>{
+                panoramaSyncLanguage();
+                requestAnimationFrame(
+                    ux009InitializePanorama
+                );
+            }
         );
 
-        panoramaFrame.src="panorama-test.html?embedded=1&v=20261212-UX006";
+        panoramaFrame.src="panorama-test.html?embedded=1&v=20261219-UX009-M01";
 
         $("stage").appendChild(panoramaFrame);
     }
@@ -1115,6 +1432,9 @@ function openPanorama(){
     panoramaFrame.hidden=false;
     panoramaLabel();
     panoramaSyncLanguage();
+    requestAnimationFrame(
+        ux009InitializePanorama
+    );
 }
 
 function closePanorama(){
@@ -2322,7 +2642,7 @@ function validateBackup(data) {
 
 $('addPerson').onclick=addPerson;$('editorDelete').onclick=deletePerson;$('editorForm').onsubmit=savePerson;$('editorClose').onclick=closeEditor;$('editorCancel').onclick=closeEditor;$('editorReset').onclick=resetPerson;
 $('editorOverlay').addEventListener('click',e=>{if(e.target===$('editorOverlay'))closeEditor()});
-function showDirectory(){const box=$('directoryItems');box.replaceChildren();const query=$('directorySearch').value.toLowerCase().trim();const sorted=ids.filter(id=>(String(db[id].name?.ru||'')+' '+String(db[id].name?.en||'')).toLowerCase().includes(query)).sort((a,b)=>surnameKey(a).localeCompare(surnameKey(b),lang)||name(a).localeCompare(name(b),lang));for(const id of sorted){const b=document.createElement('button');b.textContent=directoryName(id);b.onclick=()=>{if(ux007Select(id))return;
+function showDirectory(){const box=$('directoryItems');box.replaceChildren();const query=$('directorySearch').value.toLowerCase().trim();const sorted=ids.filter(id=>(String(db[id].name?.ru||'')+' '+String(db[id].name?.en||'')).toLowerCase().includes(query)).sort((a,b)=>surnameKey(a).localeCompare(surnameKey(b),lang)||name(a).localeCompare(name(b),lang));for(const id of sorted){const b=document.createElement('button');b.textContent=directoryName(id);b.onclick=()=>{if(ux009SelectSelf(id))return;if(ux007Select(id))return;
     if(panoramaActive()){
         const api=panoramaFrame?.contentWindow?.PanoramaPreview;
 
@@ -2346,7 +2666,7 @@ function showDirectory(){const box=$('directoryItems');box.replaceChildren();con
     choose(id);
 };
 const row=document.createElement('div');row.className='directory-row';row.append(b);const edit=document.createElement('button');edit.textContent='✎';edit.title=lang==='ru'?'Редактировать всю информацию о персоне':'Edit person details';edit.onclick=()=>editPerson(id);row.append(edit);box.append(row)}$('directoryTitle').textContent=(lang==='ru'?'📋 Фамильный список персон':'📋 Family directory')+' ('+sorted.length+')'}
-$('directory').onclick=()=>{$('directoryPanel').classList.add('open');showDirectory();$('directorySearch').focus()};$('directoryClose').onclick=()=>$('directoryPanel').classList.remove('open');$('directorySearch').oninput=showDirectory;$('exportDatabase').onclick=exportDatabase;$('exportJson').onclick=exportJson;
+$('directory').onclick=()=>{$('directoryPanel').classList.add('open');showDirectory();$('directorySearch').focus()};$('directoryClose').onclick=()=>{ux009CancelSelection();$('directoryPanel').classList.remove('open');};$('directorySearch').oninput=showDirectory;$('exportDatabase').onclick=exportDatabase;$('exportJson').onclick=exportJson;
 $('importJson').onclick = null; /* PUBLIC_READONLY_2416 */
 $('importJsonFile').onchange = async function () { /* PUBLIC_READONLY_2416 */ return; 
   const file = this.files[0];
@@ -2455,7 +2775,7 @@ if(directPersonId&&Object.prototype.hasOwnProperty.call(db,directPersonId)&&ids.
 }
 render();centerOn(center);if(lang==='en'){$('lang').value='en';$('lang').dispatchEvent(new Event('change'))}})();
 </script><script src="kinship-quick.js?v=20261212-UX007"></script><script src="tree-language-buttons.js"></script>
-<script src="mobile-header-menu.js?v=20261212-UX008"></script><script src="branch-share-invitation.js"></script>
+<script src="mobile-header-menu.js?v=20261219-UX010-P2"></script><script src="branch-share-invitation.js"></script>
 <!-- WELCOME_INTEGRATION_3_0 -->
 <script src="welcome-screen.js"></script>
 <script src="welcome-integration.js"></script>

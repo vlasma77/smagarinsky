@@ -467,24 +467,27 @@ try{
                 tabindex:"0"
             },group);
 
-            const symbol=text(
-                icon,
-                p.width-11,
-                14,
-                "\u{1F333}",
-                "panorama-branch-icon"
-            );
+            const button=el("g",{
+                class:"ux010-branch-button",
+                transform:`translate(${p.width-16},-9)`
+            },icon);
 
-            symbol.setAttribute(
-                "text-anchor","middle"
-            );
+            el("path",{
+                d:"M5 0 H17 Q22 0 22 5 V17 Q22 22 17 22 H5 Q0 22 0 17 V5 Q0 0 5 0 Z",
+                style:"fill:#344E41;stroke:#B18B50;stroke-width:1.5;pointer-events:all"
+            },button);
+
+            el("path",{
+                d:"M8 4 H14 V8 H8 Z M11 8 V12 M4 12 H18 M4 12 V15 M11 12 V15 M18 12 V15 M2 15 H6 V19 H2 Z M9 15 H13 V19 H9 Z M16 15 H20 V19 H16 Z",
+                style:"fill:none;stroke:white;stroke-width:1.3;stroke-linejoin:round;stroke-linecap:round;pointer-events:none"
+            },button);
 
             const tooltip=el("title",{
                 class:"branch-title"
             },icon);
 
             tooltip.textContent=
-                "Open family branch";
+                "Show family relationships";
 
             function openBranch(event){
                 event.stopPropagation();
@@ -940,6 +943,74 @@ info.append(strong,details,close);
     const query=$("directoryQuery");
     const results=$("directoryResults");
 
+    function markSelfPerson(id){
+        for(const group of personCards.values()){
+            group.querySelector(".ux009-self-ring")?.remove();
+        }
+
+        if(!id)return true;
+
+        const group=personCards.get(id);
+        if(!group)return false;
+
+        const base=group.querySelector("rect");
+        if(!base)return false;
+
+        const ring=document.createElementNS(
+            "http://www.w3.org/2000/svg","path"
+        );
+
+        const x=Number(base.getAttribute("x")||0)-5;
+        const y=Number(base.getAttribute("y")||0)-5;
+        const w=Number(base.getAttribute("width"))+10;
+        const h=Number(base.getAttribute("height"))+10;
+        const r=8;
+
+        ring.setAttribute("d",
+            `M ${x+r} ${y}
+             H ${x+w-r}
+             Q ${x+w} ${y} ${x+w} ${y+r}
+             V ${y+h-r}
+             Q ${x+w} ${y+h} ${x+w-r} ${y+h}
+             H ${x+r}
+             Q ${x} ${y+h} ${x} ${y+h-r}
+             V ${y+r}
+             Q ${x} ${y} ${x+r} ${y} Z`
+        );
+
+        ring.setAttribute("class","ux009-self-ring");
+        ring.style.fill="none";
+        ring.style.stroke="#B18B50";
+        ring.style.strokeWidth="4";
+        ring.style.pointerEvents="none";
+        ring.setAttribute("aria-hidden","true");
+
+        group.insertBefore(ring,group.querySelector(".panorama-branch-control"));
+
+        return true;
+    }
+
+    function centerPerson(id){
+        const p=positions.get(id);
+
+        if(!p || !svg.clientWidth || !svg.clientHeight)
+            return false;
+
+        const aspect=svg.clientWidth/svg.clientHeight;
+
+        view.w=window.matchMedia("(max-width:800px)").matches
+            ? p.width/0.75
+            : Math.max(1000,280*aspect);
+        view.h=view.w/aspect;
+
+        view.x=p.x+p.width/2-view.w/2;
+        view.y=p.y+p.height/2-view.h/2;
+
+        apply();
+
+        return true;
+    }
+
     function focusPerson(id){
         const p=positions.get(id);
         const card=personCards.get(id);
@@ -949,7 +1020,9 @@ info.append(strong,details,close);
         const aspect=svg.clientWidth/
             Math.max(1,svg.clientHeight);
 
-        view.w=Math.max(650,280*aspect);
+        view.w=window.matchMedia("(max-width:800px)").matches
+            ? p.width/0.75
+            : Math.max(1000,280*aspect);
         view.h=view.w/aspect;
         view.x=p.x+p.width/2-view.w/2;
         view.y=p.y+p.height/2-view.h/2;
@@ -1035,7 +1108,7 @@ info.append(strong,details,close);
     };
 
     window.PanoramaPreview={
-        result,model,generations,blocks,layout,focusPerson
+        result,model,generations,blocks,layout,focusPerson,centerPerson,markSelfPerson
     };
 
 
@@ -1083,9 +1156,15 @@ info.append(strong,details,close);
         });
 
         document.querySelectorAll(".branch-title").forEach(t=>{
+            t.parentElement.setAttribute(
+                "aria-label",
+                language==="en"
+                    ?"Show family relationships"
+                    :"Показать родственные связи"
+            );
             t.textContent=language==="en"
-                ?"Open family branch"
-                :"\u041e\u0442\u043a\u0440\u044b\u0442\u044c \u0441\u0435\u043c\u0435\u0439\u043d\u0443\u044e \u0432\u0435\u0442\u0432\u044c";
+                ?"Show family relationships"
+                :"Показать родственные связи";
         });
 
 

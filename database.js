@@ -6588,8 +6588,8 @@ window.db = {
   "person_elvira_kaplun": {
     "id": "person_elvira_kaplun",
     "name": {
-      "ru": "Эльвира Каплун",
-      "en": "Elvira Kaplun"
+      "ru": "Эльвира Рафаэловна Каплун (Касимова)",
+      "en": "Elvira Rafaelovna Kaplun (Kasimova)"
     },
     "years": "",
     "mainPhoto": "photos/elvira_kaplun.jpg",

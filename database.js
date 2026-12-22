@@ -3311,7 +3311,7 @@ window.db = {
     },
     "years": "1920-1981",
     "isDeceased": true,
-    "mainPhoto": "",
+    "mainPhoto": "photos/tereza_kozlov.jpg",
     "milestones": {
       "birthPlace": {
         "ru": "",
@@ -4162,7 +4162,7 @@ window.db = {
     },
     "years": "1945-2010",
     "isDeceased": true,
-    "mainPhoto": "",
+    "mainPhoto": "photos/anatoly_chumachenko.jpg",
     "milestones": {
       "birthPlace": {
         "ru": "",

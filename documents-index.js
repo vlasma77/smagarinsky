@@ -1,4 +1,62 @@
 window.documentsIndex = {
+    "person_tereza_kozlov": [
+    {
+      "title": {
+        "ru": "Тереза Козлов (Гринберг) — архивная фотография",
+        "en": "Tereza Kozlov (Grinberg) — archival photograph"
+      },
+      "url": "tereza_archive.jpg",
+      "type": "image"
+    },
+    {
+      "title": {
+        "ru": "Дети Терезы: Татьяна, Анатолий, Елена и Ирина",
+        "en": "Tereza's children: Tatyana, Anatoly, Elena and Irina"
+      },
+      "url": "tereza_children.jpg",
+      "type": "image"
+    }
+  ],
+  "person_anatoly_kozlov_jr": [
+    {
+      "title": {
+        "ru": "Дети Терезы: Татьяна, Анатолий, Елена и Ирина",
+        "en": "Tereza's children: Tatyana, Anatoly, Elena and Irina"
+      },
+      "url": "tereza_children.jpg",
+      "type": "image"
+    }
+  ],
+  "person_elena_safonova_1943": [
+    {
+      "title": {
+        "ru": "Дети Терезы: Татьяна, Анатолий, Елена и Ирина",
+        "en": "Tereza's children: Tatyana, Anatoly, Elena and Irina"
+      },
+      "url": "tereza_children.jpg",
+      "type": "image"
+    }
+  ],
+  "person_irina_yudina_1955": [
+    {
+      "title": {
+        "ru": "Дети Терезы: Татьяна, Анатолий, Елена и Ирина",
+        "en": "Tereza's children: Tatyana, Anatoly, Elena and Irina"
+      },
+      "url": "tereza_children.jpg",
+      "type": "image"
+    }
+  ],
+  "person_tatyana_kozlov": [
+    {
+      "title": {
+        "ru": "Дети Терезы: Татьяна, Анатолий, Елена и Ирина",
+        "en": "Tereza's children: Tatyana, Anatoly, Elena and Irina"
+      },
+      "url": "tereza_children.jpg",
+      "type": "image"
+    }
+  ],
   "person_ginda_shevel_1900": [
     {
       "title": {

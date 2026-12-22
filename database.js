@@ -3318,8 +3318,8 @@ window.db = {
         "en": ""
       },
       "marriage": {
-        "ru": "",
-        "en": ""
+        "ru": "Григорий Васильевич Кузнецов; Евментий Чумаченко; Анатолий Иванович Козлов; имя четвёртого мужа неизвестно.",
+        "en": "Grigory Vasilyevich Kuznetsov; Evmenty Chumachenko; Anatoly Ivanovich Kozlov; fourth husband's name unknown."
       },
       "occupation": {
         "ru": "",
@@ -3343,14 +3343,19 @@ window.db = {
         "person_avraam_grinberg",
         "person_sima_sh_shevel"
       ],
-      "spouse": "person_anatoly_kozlov_sr"
+      "spouse": "person_anatoly_kozlov_sr",
+      "spouses": [
+        "person_grigory_kuznetsov",
+        "person_evmenty_chumachenko",
+        "person_anatoly_kozlov_sr"
+      ]
     },
     "gender": "female"
   },
   "person_anatoly_kozlov_sr": {
     "name": {
-      "ru": "Анатолий Козлов",
-      "en": "Anatoly Kozlov"
+      "ru": "Анатолий Иванович Козлов",
+      "en": "Anatoly Ivanovich Kozlov"
     },
     "years": "1928-1995",
     "isDeceased": true,
@@ -3359,6 +3364,514 @@ window.db = {
       "birthPlace": {
         "ru": "",
         "en": ""
+      },
+      "marriage": {
+        "ru": "Тереза Козлов (Гринберг)",
+        "en": "Tereza Kozlov (Grinberg)"
+      },
+      "occupation": {
+        "ru": "",
+        "en": ""
+      },
+      "burial": {
+        "ru": "",
+        "en": ""
+      }
+    },
+    "bio": {
+      "ru": "Родом из Удмуртии.",
+      "en": "Originally from Udmurtia."
+    },
+    "familyText": {
+      "ru": [],
+      "en": []
+    },
+    "links": {
+      "parents": [],
+      "spouse": "person_tereza_kozlov"
+    },
+    "gender": "male"
+  },
+  "person_tatyana_kozlov": {
+    "name": {
+      "ru": "Татьяна Козлова",
+      "en": "Tatyana Kozlova"
+    },
+    "years": "1953 –",
+    "isDeceased": false,
+    "mainPhoto": "photos/tatyana_kozlov.jpg",
+    "milestones": {
+      "birthPlace": {
+        "ru": "Мариуполь, Донецкая область, Украина",
+        "en": "Mariupol, Donetsk region, Ukraine"
+      },
+      "marriage": {
+        "ru": "",
+        "en": ""
+      },
+      "occupation": {
+        "ru": "",
+        "en": ""
+      },
+      "burial": {
+        "ru": "",
+        "en": ""
+      }
+    },
+    "bio": {
+      "ru": "",
+      "en": ""
+    },
+    "familyText": {
+      "ru": [],
+      "en": []
+    },
+    "links": {
+      "parents": [
+        "person_anatoly_kozlov_sr",
+        "person_tereza_kozlov"
+      ],
+      "spouse": null
+    },
+    "gender": "female"
+  },
+  "person_grigory_kuznetsov": {
+    "id": "person_grigory_kuznetsov",
+    "name": {
+      "ru": "Григорий Васильевич Кузнецов",
+      "en": "Grigory Vasilyevich Kuznetsov"
+    },
+    "years": "",
+    "isDeceased": true,
+    "mainPhoto": "",
+    "milestones": {
+      "birthPlace": {
+        "ru": "",
+        "en": ""
+      },
+      "marriage": {
+        "ru": "Тереза Козлов (Гринберг)",
+        "en": "Tereza Kozlov (Grinberg)"
+      },
+      "occupation": {
+        "ru": "",
+        "en": ""
+      },
+      "burial": {
+        "ru": "",
+        "en": ""
+      }
+    },
+    "bio": {
+      "ru": "Погиб на войне.",
+      "en": "Died in the war."
+    },
+    "familyText": {
+      "ru": [],
+      "en": []
+    },
+    "links": {
+      "parents": [],
+      "spouse": "person_tereza_kozlov"
+    },
+    "gender": "male"
+  },
+  "person_elena_safonova_1943": {
+    "id": "person_elena_safonova_1943",
+    "name": {
+      "ru": "Елена Григорьевна Сафонова (Кузнецова)",
+      "en": "Elena Grigoryevna Safonova (Kuznetsova)"
+    },
+    "years": "1943 –",
+    "isDeceased": false,
+    "mainPhoto": "photos/elena_safonova_1943.jpg",
+    "milestones": {
+      "birthPlace": {
+        "ru": "с. Валдгейм, г. Биробиджан, Еврейская автономная область",
+        "en": "Valdgeim village, Birobidzhan, Jewish Autonomous Region"
+      },
+      "marriage": {
+        "ru": "Александр Иванович Сафонов",
+        "en": "Alexander Ivanovich Safonov"
+      },
+      "occupation": {
+        "ru": "",
+        "en": ""
+      },
+      "burial": {
+        "ru": "",
+        "en": ""
+      }
+    },
+    "bio": {
+      "ru": "",
+      "en": ""
+    },
+    "familyText": {
+      "ru": [],
+      "en": []
+    },
+    "links": {
+      "parents": [
+        "person_grigory_kuznetsov",
+        "person_tereza_kozlov"
+      ],
+      "spouse": "person_alexander_safonov_1942"
+    },
+    "gender": "female"
+  },
+  "person_alexander_safonov_1942": {
+    "id": "person_alexander_safonov_1942",
+    "name": {
+      "ru": "Александр Иванович Сафонов",
+      "en": "Alexander Ivanovich Safonov"
+    },
+    "years": "1942-2020",
+    "isDeceased": true,
+    "mainPhoto": "",
+    "milestones": {
+      "birthPlace": {
+        "ru": "",
+        "en": ""
+      },
+      "marriage": {
+        "ru": "Елена Григорьевна Сафонова (Кузнецова)",
+        "en": "Elena Grigoryevna Safonova (Kuznetsova)"
+      },
+      "occupation": {
+        "ru": "",
+        "en": ""
+      },
+      "burial": {
+        "ru": "",
+        "en": ""
+      }
+    },
+    "bio": {
+      "ru": "",
+      "en": ""
+    },
+    "familyText": {
+      "ru": [],
+      "en": []
+    },
+    "links": {
+      "parents": [],
+      "spouse": "person_elena_safonova_1943"
+    },
+    "gender": "male"
+  },
+  "person_svetlana_safonova_1963": {
+    "id": "person_svetlana_safonova_1963",
+    "name": {
+      "ru": "Светлана Александровна Сафонова",
+      "en": "Svetlana Alexandrovna Safonova"
+    },
+    "years": "1963 –",
+    "isDeceased": false,
+    "mainPhoto": "",
+    "milestones": {
+      "birthPlace": {
+        "ru": "",
+        "en": ""
+      },
+      "marriage": {
+        "ru": "",
+        "en": ""
+      },
+      "occupation": {
+        "ru": "",
+        "en": ""
+      },
+      "burial": {
+        "ru": "",
+        "en": ""
+      }
+    },
+    "bio": {
+      "ru": "Проживает в Беэр-Шеве, Израиль.",
+      "en": "Lives in Be'er Sheva, Israel."
+    },
+    "familyText": {
+      "ru": [],
+      "en": []
+    },
+    "links": {
+      "parents": [
+        "person_alexander_safonov_1942",
+        "person_elena_safonova_1943"
+      ],
+      "spouse": null
+    },
+    "gender": "female"
+  },
+  "person_igor_safonov_1969": {
+    "id": "person_igor_safonov_1969",
+    "name": {
+      "ru": "Игорь Сафонов",
+      "en": "Igor Safonov"
+    },
+    "years": "1969 –",
+    "isDeceased": false,
+    "mainPhoto": "",
+    "milestones": {
+      "birthPlace": {
+        "ru": "",
+        "en": ""
+      },
+      "marriage": {
+        "ru": "",
+        "en": ""
+      },
+      "occupation": {
+        "ru": "",
+        "en": ""
+      },
+      "burial": {
+        "ru": "",
+        "en": ""
+      }
+    },
+    "bio": {
+      "ru": "Проживает в Беэр-Шеве, Израиль.",
+      "en": "Lives in Be'er Sheva, Israel."
+    },
+    "familyText": {
+      "ru": [],
+      "en": []
+    },
+    "links": {
+      "parents": [
+        "person_alexander_safonov_1942",
+        "person_elena_safonova_1943"
+      ],
+      "spouse": null
+    },
+    "gender": "male"
+  },
+  "person_anastasia_serebryanaya_1987": {
+    "id": "person_anastasia_serebryanaya_1987",
+    "name": {
+      "ru": "Анастасия Серебряная",
+      "en": "Anastasia Serebryanaya"
+    },
+    "years": "1987 –",
+    "mainPhoto": "",
+    "milestones": {
+      "birthPlace": {
+        "ru": "",
+        "en": ""
+      },
+      "marriage": {
+        "ru": "Алексей Серебряный",
+        "en": "Alexey Serebryany"
+      },
+      "occupation": {
+        "ru": "",
+        "en": ""
+      },
+      "burial": {
+        "ru": "",
+        "en": ""
+      }
+    },
+    "bio": {
+      "ru": "",
+      "en": ""
+    },
+    "familyText": {
+      "ru": [],
+      "en": []
+    },
+    "links": {
+      "parents": [
+        "person_svetlana_safonova_1963"
+      ],
+      "spouse": "person_alexey_serebryany"
+    },
+    "gender": "female"
+  },
+  "person_alexey_serebryany": {
+    "id": "person_alexey_serebryany",
+    "name": {
+      "ru": "Алексей Серебряный",
+      "en": "Alexey Serebryany"
+    },
+    "years": "",
+    "mainPhoto": "",
+    "milestones": {
+      "birthPlace": {
+        "ru": "",
+        "en": ""
+      },
+      "marriage": {
+        "ru": "Анастасия Серебряная",
+        "en": "Anastasia Serebryanaya"
+      },
+      "occupation": {
+        "ru": "",
+        "en": ""
+      },
+      "burial": {
+        "ru": "",
+        "en": ""
+      }
+    },
+    "bio": {
+      "ru": "",
+      "en": ""
+    },
+    "familyText": {
+      "ru": [],
+      "en": []
+    },
+    "links": {
+      "parents": [],
+      "spouse": "person_anastasia_serebryanaya_1987"
+    },
+    "gender": "male"
+  },
+  "person_michael_anastasia_2019": {
+    "id": "person_michael_anastasia_2019",
+    "name": {
+      "ru": "Михаель",
+      "en": "Michael"
+    },
+    "years": "2019 –",
+    "mainPhoto": "",
+    "milestones": {
+      "birthPlace": {
+        "ru": "",
+        "en": ""
+      },
+      "marriage": {
+        "ru": "",
+        "en": ""
+      },
+      "occupation": {
+        "ru": "",
+        "en": ""
+      },
+      "burial": {
+        "ru": "",
+        "en": ""
+      }
+    },
+    "bio": {
+      "ru": "",
+      "en": ""
+    },
+    "familyText": {
+      "ru": [],
+      "en": []
+    },
+    "links": {
+      "parents": [
+        "person_alexey_serebryany",
+        "person_anastasia_serebryanaya_1987"
+      ],
+      "spouse": null
+    },
+    "gender": "male"
+  },
+  "person_mika_anastasia_2026": {
+    "id": "person_mika_anastasia_2026",
+    "name": {
+      "ru": "Мика",
+      "en": "Mika"
+    },
+    "years": "2026 –",
+    "mainPhoto": "",
+    "milestones": {
+      "birthPlace": {
+        "ru": "",
+        "en": ""
+      },
+      "marriage": {
+        "ru": "",
+        "en": ""
+      },
+      "occupation": {
+        "ru": "",
+        "en": ""
+      },
+      "burial": {
+        "ru": "",
+        "en": ""
+      }
+    },
+    "bio": {
+      "ru": "Сестра-близнец Алин.",
+      "en": "Alin's twin sister."
+    },
+    "familyText": {
+      "ru": [],
+      "en": []
+    },
+    "links": {
+      "parents": [
+        "person_alexey_serebryany",
+        "person_anastasia_serebryanaya_1987"
+      ],
+      "spouse": null
+    },
+    "gender": "female"
+  },
+  "person_alin_anastasia_2026": {
+    "id": "person_alin_anastasia_2026",
+    "name": {
+      "ru": "Алин",
+      "en": "Alin"
+    },
+    "years": "2026 –",
+    "mainPhoto": "",
+    "milestones": {
+      "birthPlace": {
+        "ru": "",
+        "en": ""
+      },
+      "marriage": {
+        "ru": "",
+        "en": ""
+      },
+      "occupation": {
+        "ru": "",
+        "en": ""
+      },
+      "burial": {
+        "ru": "",
+        "en": ""
+      }
+    },
+    "bio": {
+      "ru": "Сестра-близнец Мики.",
+      "en": "Mika's twin sister."
+    },
+    "familyText": {
+      "ru": [],
+      "en": []
+    },
+    "links": {
+      "parents": [
+        "person_alexey_serebryany",
+        "person_anastasia_serebryanaya_1987"
+      ],
+      "spouse": null
+    },
+    "gender": "female"
+  },
+  "person_evmenty_chumachenko": {
+    "id": "person_evmenty_chumachenko",
+    "name": {
+      "ru": "Евментий Чумаченко",
+      "en": "Evmenty Chumachenko"
+    },
+    "years": "",
+    "mainPhoto": "",
+    "milestones": {
+      "birthPlace": {
+        "ru": "с. Полонное, Украина",
+        "en": "Polonnoye village, Ukraine"
       },
       "marriage": {
         "ru": "Тереза Козлов (Гринберг)",
@@ -3387,22 +3900,66 @@ window.db = {
     },
     "gender": "male"
   },
-  "person_tatyana_kozlov": {
+  "person_svetlana_cherednichenko_1974": {
+    "id": "person_svetlana_cherednichenko_1974",
     "name": {
-      "ru": "Татьяна Козлов (Гринберг)",
-      "en": "Tatyana Kozlov (Grinberg)"
+      "ru": "Светлана Анатольевна Чередниченко",
+      "en": "Svetlana Anatolyevna Cherednichenko"
     },
-    "years": "1953 –",
+    "years": "1974 –",
     "isDeceased": false,
-    "mainPhoto": "photos/tatyana_kozlov.jpg",
+    "mainPhoto": "",
     "milestones": {
       "birthPlace": {
-        "ru": "Мариуполь, Донецкая область, Украина",
-        "en": "Mariupol, Donetsk region, Ukraine"
+        "ru": "",
+        "en": ""
       },
       "marriage": {
-        "ru": "Виктор Дмитренко",
-        "en": "Viktor Dmitrenko"
+        "ru": "",
+        "en": ""
+      },
+      "occupation": {
+        "ru": "",
+        "en": ""
+      },
+      "burial": {
+        "ru": "",
+        "en": ""
+      }
+    },
+    "bio": {
+      "ru": "Проживает в Киеве, Украина.",
+      "en": "Lives in Kyiv, Ukraine."
+    },
+    "familyText": {
+      "ru": [],
+      "en": []
+    },
+    "links": {
+      "parents": [
+        "person_anatoly_kozlov_jr",
+        "person_valentina_chumachenko"
+      ],
+      "spouse": null
+    },
+    "gender": "female"
+  },
+  "person_yuri_svetlana_1999": {
+    "id": "person_yuri_svetlana_1999",
+    "name": {
+      "ru": "Юрий",
+      "en": "Yuri"
+    },
+    "years": "1999 –",
+    "mainPhoto": "",
+    "milestones": {
+      "birthPlace": {
+        "ru": "",
+        "en": ""
+      },
+      "marriage": {
+        "ru": "",
+        "en": ""
       },
       "occupation": {
         "ru": "",
@@ -3423,20 +3980,19 @@ window.db = {
     },
     "links": {
       "parents": [
-        "person_anatoly_kozlov_sr",
-        "person_tereza_kozlov"
+        "person_svetlana_cherednichenko_1974"
       ],
-      "spouse": "person_viktor_dmitrenko"
+      "spouse": null
     },
-    "gender": "female"
+    "gender": "male"
   },
-  "person_viktor_dmitrenko": {
+  "person_misha_svetlana_2015": {
+    "id": "person_misha_svetlana_2015",
     "name": {
-      "ru": "Виктор Дмитренко",
-      "en": "Viktor Dmitrenko"
+      "ru": "Миша",
+      "en": "Misha"
     },
-    "years": "",
-    "isDeceased": false,
+    "years": "2015 –",
     "mainPhoto": "",
     "milestones": {
       "birthPlace": {
@@ -3444,8 +4000,93 @@ window.db = {
         "en": ""
       },
       "marriage": {
-        "ru": "Татьяна Козлов (Гринберг)",
-        "en": "Tatyana Kozlov (Grinberg)"
+        "ru": "",
+        "en": ""
+      },
+      "occupation": {
+        "ru": "",
+        "en": ""
+      },
+      "burial": {
+        "ru": "",
+        "en": ""
+      }
+    },
+    "bio": {
+      "ru": "",
+      "en": ""
+    },
+    "familyText": {
+      "ru": [],
+      "en": []
+    },
+    "links": {
+      "parents": [
+        "person_svetlana_cherednichenko_1974"
+      ],
+      "spouse": null
+    },
+    "gender": "male"
+  },
+  "person_irina_yudina_1955": {
+    "id": "person_irina_yudina_1955",
+    "name": {
+      "ru": "Ирина Юдина (Гринберг)",
+      "en": "Irina Yudina (Grinberg)"
+    },
+    "years": "1955-2024",
+    "isDeceased": true,
+    "mainPhoto": "photos/irina_yudina_1955.jpg",
+    "milestones": {
+      "birthPlace": {
+        "ru": "Мариуполь, Донецкая область, Украина",
+        "en": "Mariupol, Donetsk region, Ukraine"
+      },
+      "marriage": {
+        "ru": "Владимир Иванович Юдин",
+        "en": "Vladimir Ivanovich Yudin"
+      },
+      "occupation": {
+        "ru": "",
+        "en": ""
+      },
+      "burial": {
+        "ru": "",
+        "en": ""
+      }
+    },
+    "bio": {
+      "ru": "",
+      "en": ""
+    },
+    "familyText": {
+      "ru": [],
+      "en": []
+    },
+    "links": {
+      "parents": [
+        "person_tereza_kozlov"
+      ],
+      "spouse": "person_vladimir_yudin_1959"
+    },
+    "gender": "female"
+  },
+  "person_vladimir_yudin_1959": {
+    "id": "person_vladimir_yudin_1959",
+    "name": {
+      "ru": "Владимир Иванович Юдин",
+      "en": "Vladimir Ivanovich Yudin"
+    },
+    "years": "1959 –",
+    "mainPhoto": "",
+    "milestones": {
+      "birthPlace": {
+        "ru": "",
+        "en": ""
+      },
+      "marriage": {
+        "ru": "Ирина Юдина (Гринберг)",
+        "en": "Irina Yudina (Grinberg)"
       },
       "occupation": {
         "ru": "",
@@ -3466,14 +4107,58 @@ window.db = {
     },
     "links": {
       "parents": [],
-      "spouse": "person_tatyana_kozlov"
+      "spouse": "person_irina_yudina_1955"
+    },
+    "gender": "male"
+  },
+  "person_kirill_vladimirovich_1987": {
+    "id": "person_kirill_vladimirovich_1987",
+    "name": {
+      "ru": "Кирилл Владимирович",
+      "en": "Kirill Vladimirovich"
+    },
+    "years": "1987 –",
+    "isDeceased": false,
+    "mainPhoto": "",
+    "milestones": {
+      "birthPlace": {
+        "ru": "",
+        "en": ""
+      },
+      "marriage": {
+        "ru": "",
+        "en": ""
+      },
+      "occupation": {
+        "ru": "",
+        "en": ""
+      },
+      "burial": {
+        "ru": "",
+        "en": ""
+      }
+    },
+    "bio": {
+      "ru": "Проживает в Нетании, Израиль.",
+      "en": "Lives in Netanya, Israel."
+    },
+    "familyText": {
+      "ru": [],
+      "en": []
+    },
+    "links": {
+      "parents": [
+        "person_vladimir_yudin_1959",
+        "person_irina_yudina_1955"
+      ],
+      "spouse": null
     },
     "gender": "male"
   },
   "person_anatoly_kozlov_jr": {
     "name": {
-      "ru": "Анатолий Козлов",
-      "en": "Anatoly Kozlov"
+      "ru": "Анатолий Евментьевич Чумаченко",
+      "en": "Anatoly Evmentyevich Chumachenko"
     },
     "years": "1945-2010",
     "isDeceased": true,
@@ -3506,7 +4191,7 @@ window.db = {
     },
     "links": {
       "parents": [
-        "person_anatoly_kozlov_sr",
+        "person_evmenty_chumachenko",
         "person_tereza_kozlov"
       ],
       "spouse": "person_valentina_chumachenko"
@@ -3518,7 +4203,7 @@ window.db = {
       "ru": "Валентина Чумаченко",
       "en": "Valentina Chumachenko"
     },
-    "years": "1947 –",
+    "years": "1948 –",
     "isDeceased": false,
     "mainPhoto": "",
     "milestones": {
@@ -3527,8 +4212,8 @@ window.db = {
         "en": ""
       },
       "marriage": {
-        "ru": "Анатолий Козлов",
-        "en": "Anatoly Kozlov"
+        "ru": "Анатолий Евментьевич Чумаченко",
+        "en": "Anatoly Evmentyevich Chumachenko"
       },
       "occupation": {
         "ru": "",
@@ -3540,8 +4225,8 @@ window.db = {
       }
     },
     "bio": {
-      "ru": "",
-      "en": ""
+      "ru": "Проживает в Мариуполе, Украина.",
+      "en": "Lives in Mariupol, Ukraine."
     },
     "familyText": {
       "ru": [],
@@ -3589,7 +4274,6 @@ window.db = {
     },
     "links": {
       "parents": [
-        "person_viktor_dmitrenko",
         "person_tatyana_kozlov"
       ],
       "spouse": "person_reuven_korsunsky"

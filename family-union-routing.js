@@ -180,34 +180,94 @@ function routeMultipleUnions(person,partners,options={}){
     });
   }
 
+  // TREE-012: separate bypass marriage ports; preserve adjacent unions.
   if(bypass.length){
-    const maxLane=person.y+halfH+firstLane+
-      (bypass.length-1)*laneStep;
-
-    paths.push({
-      type:"marriage",
-      d:`M${person.x},${person.y+halfH} V${maxLane}`
-    });
+    const sides=[-1,1];
+    const counts=new Map(sides.map(side=>[
+      side,bypass.filter(p=>Math.sign(p.x-person.x)===side).length
+    ]));
+    const used=new Map(sides.map(side=>[side,0]));
 
     bypass.forEach((partner,index)=>{
-      const laneY=person.y+halfH+firstLane+
-        index*laneStep;
+      const side=Math.sign(partner.x-person.x);
+      const gap=Math.abs(partner.x-person.x);
+      const ordinal=used.get(side)+1;
+      used.set(side,ordinal);
+
+      const sourceOffset=Math.min(
+        halfW*(0.30+0.40*ordinal/(counts.get(side)+1)),gap*0.20
+      );
+      const targetOffset=Math.min(halfW*0.30,gap*0.15);
+      const sourceX=person.x+side*sourceOffset;
+      const targetX=partner.x-side*targetOffset;
+      const laneY=person.y+halfH+firstLane+index*laneStep;
+      const inward=Math.min(halfW*0.35,Math.abs(targetX-sourceX)*0.25);
+      const span=[Math.min(sourceX,targetX),Math.max(sourceX,targetX)];
 
       paths.push({
         type:"marriage",
-        d:`M${person.x},${laneY} H${partner.x} V${partner.y+halfH}`
+        d:`M${sourceX},${person.y+halfH} V${laneY} H${targetX} V${partner.y+halfH}`
       });
 
       routes.push({
         partner,
         type:"bypass",
+        multiBypass:true,
         laneY,
-        anchor:{x:(person.x+partner.x)/2,y:laneY}
+        span,
+        portXs:[sourceX,targetX],
+        anchor:{x:targetX-side*inward,y:laneY}
       });
     });
   }
 
   return {paths,routes};
 }
-window.FamilyUnionRouting={buildUnions,routeUnion,routeChildren,routeMultipleUnions};
+// Allocate independent child stems for multi-spouse bypasses.
+// Ordinary families retain their original route and options.
+function planMultipleTrunks(tasks){
+  const rows=new Map();
+  const planned=new Map();
+  for(const task of tasks){
+    if(!task.unionRoute||!task.ppPos.length)continue;
+    const y=task.ppPos[0].y;
+    if(!rows.has(y))rows.set(y,[]);
+    rows.get(y).push(task);
+  }
+  for(const row of rows.values()){
+    const targets=row.filter(t=>t.unionRoute.multiBypass);
+    if(!targets.length)continue;
+    const reserved=[];
+    for(const task of row){
+      const r=task.unionRoute;
+      reserved.push(...task.ppPos.map(p=>p.x),...task.cp.map(p=>p.x));
+      if(!r.multiBypass)reserved.push(r.anchor.x);
+      if(Array.isArray(r.portXs))reserved.push(...r.portXs);
+    }
+    targets.sort((a,b)=>a.unionRoute.anchor.y-b.unionRoute.anchor.y||
+      a.unionRoute.anchor.x-b.unionRoute.anchor.x);
+    for(const task of targets){
+      const r=task.unionRoute;
+      const [left,right]=r.span;
+      const low=left+8,high=right-8;
+      if(high<low)throw Error("Marriage span too short for child trunk");
+      const preferred=Math.max(low,Math.min(high,r.anchor.x));
+      let found;
+      for(const clearance of [8,4,2]){
+        const candidates=[preferred,low,high];
+        for(const x of reserved)candidates.push(x-clearance,x+clearance);
+        const available=candidates.filter(x=>Number.isFinite(x)&&
+          x>=low-1e-7&&x<=high+1e-7&&
+          reserved.every(v=>Math.abs(v-x)>=clearance-1e-7));
+        available.sort((a,b)=>Math.abs(a-preferred)-Math.abs(b-preferred)||a-b);
+        if(available.length){found=available[0];break;}
+      }
+      if(found===undefined)throw Error("No independent child trunk available");
+      planned.set(task,found);
+      reserved.push(found);
+    }
+  }
+  return planned;
+}
+window.FamilyUnionRouting={buildUnions,routeUnion,routeChildren,routeMultipleUnions,planMultipleTrunks};
 })();

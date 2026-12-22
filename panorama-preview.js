@@ -83,7 +83,76 @@ try{
         },lineLayer);
     }
 
+    // PAN-012: reserve non-adjacent marriage channels before parent routes.
     const groups=new Map();
+    const bypasses=new Map();
+    const marriageRows=new Map();
+    const portGroups=new Map();
+    const marriageLaneCounts=new Map();
+
+    function reservePort(route,side,position){
+        const groupKey=key([position.id,side]);
+        if(!portGroups.has(groupKey))portGroups.set(groupKey,[]);
+        portGroups.get(groupKey).push({route,side,position});
+    }
+
+    for(const family of model.families){
+        const parents=[...family.parents];
+        if(parents.length!==2 || !family.married)continue;
+        const [left,right]=parents.map(id=>positions.get(id))
+            .sort((a,b)=>a.x-b.x);
+        const a=anchors.get(left.id).right;
+        const b=anchors.get(right.id).left;
+        const blocked=[...positions.values()].some(q=>
+            !parents.includes(q.id) &&
+            q.componentId===left.componentId &&
+            q.generation===left.generation &&
+            q.x<b.x-1e-6 &&
+            q.x+q.width>a.x+1e-6
+        );
+        if(!blocked)continue;
+        const rowKey=key([left.componentId,left.generation]);
+        const route={id:family.id,rowBottom:left.y+left.height};
+        if(bypasses.has(family.id))throw Error("Duplicate marriage bypass");
+        bypasses.set(family.id,route);
+        if(!marriageRows.has(rowKey))marriageRows.set(rowKey,[]);
+        marriageRows.get(rowKey).push(route);
+        reservePort(route,1,left);
+        reservePort(route,-1,right);
+    }
+
+    for(const ports of portGroups.values()){
+        ports.sort((a,b)=>a.route.id.localeCompare(b.route.id));
+        ports.forEach((port,i)=>{
+            const p=port.position;
+            const center=anchors.get(p.id).bottom;
+            const offset=p.width*(0.15+0.25*(i+1)/(ports.length+1));
+            const endpoint={x:center.x+port.side*offset,y:center.y};
+            port.route[port.side===1?"a":"b"]=endpoint;
+        });
+    }
+
+    for(const [rowKey,routes] of marriageRows){
+        routes.sort((a,b)=>a.a.x-b.a.x || a.b.x-b.b.x ||
+            a.id.localeCompare(b.id));
+        const ends=[];
+        for(const route of routes){
+            let lane=ends.findIndex(x=>x<route.a.x-8);
+            if(lane<0){lane=ends.length;ends.push(route.b.x);}
+            else ends[lane]=route.b.x;
+            const y=route.rowBottom+12+lane*12;
+            if(y>route.rowBottom+layout.options.verticalGap-12)
+                throw Error("Insufficient marriage channel space");
+            route.x=(route.a.x+route.b.x)/2;
+            route.y=y;
+            path(
+                "M"+route.a.x+","+route.a.y+
+                " V"+y+" H"+route.b.x+" V"+route.b.y,
+                "marriage"
+            );
+        }
+        marriageLaneCounts.set(rowKey,ends.length);
+    }
 
     for(const family of model.families){
 
@@ -106,27 +175,18 @@ try{
             const a=anchors.get(left.id).right;
             const b=anchors.get(right.id).left;
 
-            const blockers=[...positions.values()]
-                .filter(q=>
-                    !parents.includes(q.id) &&
-                    q.componentId===left.componentId &&
-                    q.generation===left.generation &&
-                    q.x<b.x-1e-6 &&
-                    q.x+q.width>a.x+1e-6
+            const bypass=bypasses.get(family.id);
+            if(bypass){
+                sourceX=bypass.x;
+                sourceY=bypass.y;
+            }else{
+                path(
+                    `M${a.x},${a.y} H${b.x}`,
+                    "marriage"
                 );
-
-            if(blockers.length)
-                throw new Error(
-                    "Marriage bypass required: "+family.id
-                );
-
-            path(
-                `M${a.x},${a.y} H${b.x}`,
-                "marriage"
-            );
-
-            sourceX=(a.x+b.x)/2;
-            sourceY=a.y;
+                sourceX=(a.x+b.x)/2;
+                sourceY=a.y;
+            }
 
             marriageCoverage.add(
                 key([...parents].sort())
@@ -177,7 +237,7 @@ try{
     let maxChannels=0;
     let familyRoutes=0;
 
-    for(const items of groups.values()){
+    for(const [rowKey,items] of groups){
 
         items.sort((a,b)=>
             a.left-b.left ||
@@ -200,7 +260,8 @@ try{
                 ends[lane]=item.right;
             }
 
-            const y=item.rowBottom+12+lane*12;
+            const reserved=marriageLaneCounts.get(rowKey)||0;
+            const y=item.rowBottom+12+(reserved+lane)*12;
 
             if(y>item.rowBottom+
                 layout.options.verticalGap-12)
@@ -235,7 +296,7 @@ try{
         }
 
         maxChannels=Math.max(
-            maxChannels,ends.length
+            maxChannels,ends.length+(marriageLaneCounts.get(rowKey)||0)
         );
     }
 
